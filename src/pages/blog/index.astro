@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import { organizationNode } from '../../content/schema';
+import { posts } from '../../content/site';
+
+const types = ['Room Notes', 'Roast Breakdowns', 'Episode Playbooks', 'Local Market Guides'];
+---
+
+<Base title="Blog" description="Draft posts for Room Notes, Roast Breakdowns, Episode Playbooks, and Local Market Guides." jsonLd={organizationNode()}>
+  <div class="shell prose">
+    <p class="eyebrow">Writing</p>
+    <h1>Blog</h1>
+    <div class="draft-banner">
+      <strong>Draft</strong>
+      <p>Four post types are set up. Each entry below is a placeholder, not a published article.</p>
+    </div>
+    {types.map((type) => (
+      <section>
+        <h2>{type}</h2>
+        <ul class="card-list">
+          {posts.filter((post) => post.type === type).map((post) => (
+            <li>
+              <a class="card" href={`/blog/${post.slug}`}>
+                <h3>{post.title}</h3>
+                <p>{post.summary}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

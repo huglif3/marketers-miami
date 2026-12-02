@@ -1,0 +1,27 @@
+---
+const path = Astro.url.pathname;
+const links = [
+  { href: '/rooms', label: 'Rooms' },
+  { href: '/playbooks', label: 'Playbooks' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/podcast', label: 'Podcast' },
+];
+
+function current(href: string) {
+  return path === href || path.startsWith(`${href}/`) ? 'page' : undefined;
+}
+---
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="/">
+      <img src="/favicon.png" width="198" height="158" alt="" />
+      <span>Marketers in the Arena</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      {links.map((link) => (
+        <a href={link.href} aria-current={current(link.href)}>{link.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
