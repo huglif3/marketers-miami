@@ -1,0 +1,129 @@
+---
+import Base from '../../layouts/Base.astro';
+import TodoList from '../../components/TodoList.astro';
+import { eventNode, organizationNode } from '../../content/schema';
+import { rooms } from '../../content/site';
+
+export function getStaticPaths() {
+  return rooms.map((room) => ({ params: { slug: room.slug }, props: { room } }));
+}
+
+const { room } = Astro.props;
+const event = eventNode(room);
+const jsonLd = event ? [organizationNode(), event] : organizationNode();
+
+function initials(name: string) {
+  return name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('')
+    .toUpperCase();
+}
+---
+
+<Base title={room.city} description={room.summary} jsonLd={jsonLd}>
+  <article class="shell prose">
+    <p class="eyebrow"><a href="/rooms">Rooms</a></p>
+    <h1>{room.city}</h1>
+    <div class="chip-row">
+      <span class="status">{room.status}</span>
+      <span class="chip">{room.dateLabel}</span>
+    </div>
+    <p class="lede">{room.summary}</p>
+    <p><a href={`/rooms/${room.slug}.md`}>Markdown version</a></p>
+
+    <dl class="facts">
+      {room.facts.map((fact) => (
+        <div>
+          <dt>{fact.label}</dt>
+          <dd>
+            {fact.href ? <a href={fact.href}>{fact.value}</a> : fact.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+
+    <TodoList items={room.todos} />
+
+    {room.venueImage && (
+      <figure>
+        <img class="venue-photo" src={room.venueImage.src} alt={room.venueImage.alt} width="1600" height="1066" />
+      </figure>
+    )}
+
+    {room.agenda && (
+      <section>
+        <h2>Agenda</h2>
+        {room.agendaNote && <p class="quiet">{room.agendaNote}</p>}
+        <ol class="agenda">
+          {room.agenda.map((row) => (
+            <li>
+              <span class="when">{row.time}</span>
+              <div>
+                {row.track && <span class="track">{row.track}</span>}
+                <strong>{row.title}</strong>
+                {row.detail && <p>{row.detail}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    {room.people && (
+      <section>
+        <h2>People named on the existing pages</h2>
+        {room.peopleNote && <p class="quiet">{room.peopleNote}</p>}
+        <div class="people">
+          {room.people.map((person) => (
+            <article class="person">
+              {person.image ? (
+                <img src={person.image} alt={person.imageAlt ?? ''} width="72" height="72" />
+              ) : (
+                <span class="initials" aria-hidden="true">{initials(person.name)}</span>
+              )}
+              <div>
+                <h3>{person.name}</h3>
+                <p>{person.role}</p>
+                {person.href && <p><a href={person.href}>{person.hrefLabel}</a></p>}
+                {person.bio && (
+                  <details>
+                    <summary>Details</summary>
+                    <p>{person.bio}</p>
+                  </details>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {room.quotes && (
+      <details>
+        <summary>Lines already published on the old pages</summary>
+        {room.quotes.map((quote) => (
+          <blockquote class="quote">
+            <p>“{quote.text}”</p>
+            <footer>{quote.by}</footer>
+          </blockquote>
+        ))}
+      </details>
+    )}
+
+    {room.more?.map((block) => (
+      <details>
+        <summary>{block.title}</summary>
+        {block.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </details>
+    ))}
+
+    {room.sideNote && (
+      <aside class="side-note">
+        <h2>{room.sideNote.title}</h2>
+        {room.sideNote.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </aside>
+    )}
+  </article>
+</Base>

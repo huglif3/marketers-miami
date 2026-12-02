@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { articleNode, organizationNode } from '../../content/schema';
+import { posts } from '../../content/site';
+
+export function getStaticPaths() {
+  return posts.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+
+<Base title={entry.title} description={entry.summary} jsonLd={[organizationNode(), articleNode(entry, `/blog/${entry.slug}`)]}>
+  <article class="shell prose">
+    <p class="eyebrow"><a href="/blog">Blog</a> · {entry.type}</p>
+    <h1>{entry.title}</h1>
+    <div class="draft-banner">
+      <strong>Draft placeholder</strong>
+      <p>This is not a published {entry.type} piece.</p>
+    </div>
+    <p>{entry.summary}</p>
+  </article>
+</Base>

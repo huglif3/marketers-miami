@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { organizationNode } from '../../content/schema';
+import { rooms } from '../../content/site';
+---
+
+<Base title="Rooms" description="Editions of Marketers in the Arena that are already described in this repository." jsonLd={organizationNode()}>
+  <div class="shell">
+    <p class="eyebrow">Editions</p>
+    <h1>Rooms</h1>
+    <p class="lede">One page per edition that the repository already names. Open a room for the program, the people, and the gaps.</p>
+    <ul class="card-list">
+      {rooms.map((room) => (
+        <li>
+          <a class="card" href={`/rooms/${room.slug}`}>
+            <div class="card-top">
+              <h3>{room.city}</h3>
+              <span class="kicker">{room.yearLabel}</span>
+            </div>
+            <p>{room.status}. {room.summary}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

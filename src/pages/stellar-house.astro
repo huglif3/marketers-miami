@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { organizationNode } from '../content/schema';
+
+const description = 'Retrospective for Stellar House Mexico, April 20–22, 2026. This is a related event, not a Marketers in the Arena room.';
+---
+
+<Base title="Stellar House Mexico" description={description} jsonLd={organizationNode()}>
+  <article class="shell prose">
+    <p class="eyebrow">Related event</p>
+    <h1>Stellar House Mexico</h1>
+    <p class="lede">{description}</p>
+    <dl class="facts">
+      <div>
+        <dt>Dates</dt>
+        <dd>April 20–22, 2026</dd>
+      </div>
+      <div>
+        <dt>Place</dt>
+        <dd>Mexico City</dd>
+      </div>
+      <div>
+        <dt>Format</dt>
+        <dd>Three-day programming, prepared for Stellar Foundation and Myosin.</dd>
+      </div>
+    </dl>
+    <p>The retrospective says the role was strategic rather than operational: curating content, shaping programming with an education-first lens, and connecting Stellar Foundation with the local ecosystem. It names an ecosystem dinner of 12 guests, two workshops, and an institutional day.</p>
+    <p>It points forward to Marketers in the Arena in Mexico City on June 17, 2026. That room is <a href="/rooms/cdmx-2026">Mexico City</a>.</p>
+    <details>
+      <summary>Figures on the retrospective</summary>
+      <p>The page lists 3 days, 2 workshops, 12 ecosystem dinner guests, 545 LinkedIn impressions (330 members reached, 21 reactions), and 1.2K+ total social views across X and LinkedIn.</p>
+      <p>Workshops named: Marketing 101 for blockchain founders, Brandon Rodriguez of Etherfuse. Community Is Not a Channel, Victor Hernandez of Plume Network.</p>
+    </details>
+  </article>
+</Base>

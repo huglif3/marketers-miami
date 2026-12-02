@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { organizationNode, podcastSeriesNode } from '../../content/schema';
+import { episodes } from '../../content/site';
+---
+
+<Base title="AI Enabled Marketers" description="Draft page for the AI Enabled Marketers podcast. Episodes are placeholders." jsonLd={[organizationNode(), podcastSeriesNode()]}>
+  <div class="shell prose">
+    <p class="eyebrow">Podcast</p>
+    <h1>AI Enabled Marketers</h1>
+    <div class="draft-banner">
+      <strong>Draft series</strong>
+      <p>The series name is set. No episode audio, transcript, or guest is in this repository yet.</p>
+    </div>
+    <p>Interviews with marketing roles are planned to land here later. Until then, the only entry is a clearly marked draft.</p>
+    <ul class="card-list">
+      {episodes.map((episode) => (
+        <li>
+          <a class="card" href={`/podcast/${episode.slug}`}>
+            <h3>{episode.title}</h3>
+            <p>{episode.summary}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

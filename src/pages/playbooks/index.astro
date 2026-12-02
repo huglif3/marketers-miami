@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { organizationNode } from '../../content/schema';
+import { playbooks } from '../../content/site';
+---
+
+<Base title="Playbooks" description="Draft playbook placeholders. Real playbooks are not in this repository yet." jsonLd={organizationNode()}>
+  <div class="shell prose">
+    <p class="eyebrow">Library</p>
+    <h1>Playbooks</h1>
+    <div class="draft-banner">
+      <strong>Draft</strong>
+      <p>These entries are placeholders so the section exists. They are not published playbooks.</p>
+    </div>
+    <ul class="card-list">
+      {playbooks.map((entry) => (
+        <li>
+          <a class="card" href={`/playbooks/${entry.slug}`}>
+            <h3>{entry.title}</h3>
+            <p>{entry.summary}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
