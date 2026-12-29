@@ -1,3 +1,4 @@
+import { inspiredByLine, type Playbook } from './playbooks';
 import { site, type Entry, type Room } from './site';
 
 export function organizationNode() {
@@ -45,6 +46,25 @@ export function articleNode(entry: Entry, path: string) {
     author: { '@id': `${site.url}/#organization` },
     publisher: { '@id': `${site.url}/#organization` },
     articleSection: entry.type,
+  };
+}
+
+export function playbookNode(playbook: Playbook, path: string) {
+  return {
+    '@type': 'Article',
+    headline: playbook.data.title,
+    description: playbook.data.summary,
+    url: `${site.url}${path}`,
+    datePublished: playbook.data.date,
+    author: {
+      '@type': 'Person',
+      name: playbook.data.author,
+      url: `https://x.com/${playbook.data.handle.replace(/^@/, '')}`,
+    },
+    publisher: { '@id': `${site.url}/#organization` },
+    isBasedOn: playbook.data.sourceUrl,
+    creditText: inspiredByLine(playbook),
+    articleSection: 'Playbooks',
   };
 }
 

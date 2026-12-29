@@ -1,5 +1,8 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { validatePlaybooks } from './scripts/validate-playbooks.mjs';
+
+validatePlaybooks();
 
 export default defineConfig({
   site: 'https://marketersarena.com',

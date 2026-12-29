@@ -4,9 +4,9 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/validate-playbooks.mjs && astro build",
     "preview": "astro preview --host 127.0.0.1 --port 4321",
-    "check": "node scripts/check-site.mjs"
+    "check": "node scripts/validate-playbooks.mjs && node scripts/check-site.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.12",
