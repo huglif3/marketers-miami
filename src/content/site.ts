@@ -343,8 +343,6 @@ export type Entry = {
   summary: string;
 };
 
-export const playbooks: Entry[] = [];
-
 export const posts: Entry[] = [];
 
 export const episodes: Entry[] = [];

@@ -270,6 +270,58 @@ p {
   margin-bottom: 0;
 }
 
+.card .credit {
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.more-link {
+  margin-top: 1rem;
+}
+
+.more-link a {
+  color: var(--green);
+}
+
+.playbook-credit {
+  margin: 1rem 0 1.1rem;
+  padding: 0.95rem 1rem;
+  background: var(--bg-raise);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.playbook-credit p {
+  margin: 0 0 0.45rem;
+}
+
+.playbook-credit p:last-child {
+  margin-bottom: 0;
+}
+
+.playbook-credit a {
+  color: var(--green);
+}
+
+.playbook-body {
+  margin-top: 1.4rem;
+}
+
+.playbook-body ul,
+.playbook-body ol {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.playbook-body li {
+  margin: 0.4rem 0;
+}
+
+.playbook-body li::marker {
+  color: var(--green);
+}
+
 .card-top {
   display: flex;
   justify-content: space-between;
@@ -461,6 +513,12 @@ details li {
 }
 
 @media (max-width: 640px) {
+  .card-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+
   .brand {
     flex-wrap: wrap;
     row-gap: 0.45rem;

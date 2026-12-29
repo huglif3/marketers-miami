@@ -1,19 +1,45 @@
 ---
+import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { articleNode, organizationNode } from '../../content/schema';
-import { playbooks } from '../../content/site';
+import { organizationNode, playbookNode } from '../../content/schema';
+import {
+  formatHandle,
+  formatPlaybookDate,
+  getPlaybooks,
+  playbookPath,
+  playbooksNote,
+  profileUrl,
+} from '../../content/playbooks';
 
-export function getStaticPaths() {
-  return playbooks.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+export async function getStaticPaths() {
+  const playbooks = await getPlaybooks();
+  return playbooks.map((playbook) => ({ params: { slug: playbook.id }, props: { playbook } }));
 }
 
-const { entry } = Astro.props;
+const { playbook } = Astro.props;
+const { Content } = await render(playbook);
+const path = playbookPath(playbook);
 ---
 
-<Base title={entry.title} description={entry.summary} jsonLd={[organizationNode(), articleNode(entry, `/playbooks/${entry.slug}`)]}>
+<Base
+  title={playbook.data.title}
+  description={playbook.data.summary}
+  jsonLd={[organizationNode(), playbookNode(playbook, path)]}
+  markdownHref={`${path}.md`}
+>
   <article class="shell prose">
     <p class="eyebrow"><a href="/playbooks">Playbooks</a></p>
-    <h1>{entry.title}</h1>
-    <p>{entry.summary}</p>
+    <h1>{playbook.data.title}</h1>
+    <div class="playbook-credit">
+      <p>
+        Credit: <a href={profileUrl(playbook.data.handle)}>{playbook.data.author}</a> ({formatHandle(playbook.data.handle)}){playbook.data.affiliation ? `, ${playbook.data.affiliation}` : ''}
+      </p>
+      <p><a href={playbook.data.sourceUrl}>Original post on X</a></p>
+      <p class="quiet">{formatPlaybookDate(playbook.data.date)}</p>
+    </div>
+    <p class="quiet">{playbooksNote}</p>
+    <div class="playbook-body">
+      <Content />
+    </div>
   </article>
 </Base>

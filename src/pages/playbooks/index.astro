@@ -1,12 +1,42 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { organizationNode } from '../../content/schema';
+import {
+  creditLine,
+  formatPlaybookDate,
+  getPlaybooks,
+  playbookPath,
+  playbooksEmpty,
+  playbooksIntro,
+  playbooksNote,
+} from '../../content/playbooks';
+
+const playbooks = await getPlaybooks();
 ---
 
-<Base title="Playbooks" description="Playbooks from past rooms are on the way." jsonLd={organizationNode()}>
-  <div class="shell prose">
+<Base title="Playbooks" description={playbooksIntro} jsonLd={organizationNode()}>
+  <div class="shell">
     <p class="eyebrow">Library</p>
     <h1>Playbooks</h1>
-    <p class="lede">Playbooks from past rooms are on the way.</p>
+    <p class="lede">{playbooksIntro}</p>
+    <p class="quiet">{playbooksNote}</p>
+    {playbooks.length === 0 ? (
+      <p>{playbooksEmpty}</p>
+    ) : (
+      <ul class="card-list">
+        {playbooks.map((playbook) => (
+          <li>
+            <a class="card" href={playbookPath(playbook)}>
+              <div class="card-top">
+                <h3>{playbook.data.title}</h3>
+                <span class="kicker">{formatPlaybookDate(playbook.data.date)}</span>
+              </div>
+              <p>{playbook.data.summary}</p>
+              <p class="credit">{creditLine(playbook)}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
   </div>
 </Base>

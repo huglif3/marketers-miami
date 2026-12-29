@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { validatePlaybooks } from './validate-playbooks.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const dist = join(root, 'dist');
@@ -58,6 +59,9 @@ const banned = [
 ];
 
 for (const { text, rel } of publicText) {
+  if (text.includes('Playbooks from past rooms are on the way.')) {
+    fail(`${rel} still contains the empty Playbooks placeholder`);
+  }
   if (lisbonRedirects.has(rel)) {
     if (!text.includes('url=/rooms') || !text.includes('Redirecting to: /rooms')) {
       fail(`${rel} is not a redirect to /rooms`);
@@ -91,6 +95,13 @@ const requiredPages = [
   'rooms/buenos-aires-2025.md',
   'rooms/miami-2026.md',
   'rooms/cdmx-2026.md',
+  'playbooks/index.html',
+  'playbooks/faq-page-for-ai-answers/index.html',
+  'playbooks/positive-reply-to-booked-call-ladder/index.html',
+  'playbooks/pain-signal-list-building/index.html',
+  'playbooks/faq-page-for-ai-answers.md',
+  'playbooks/positive-reply-to-booked-call-ladder.md',
+  'playbooks/pain-signal-list-building.md',
   'llms.txt',
   'rss.xml',
   'sitemap-index.xml',
@@ -143,6 +154,19 @@ if (/buenos-aires-2024|seoul-2026|inaugural|250\+|Argentina 2024/i.test(home)) {
   fail('homepage still contains outdated room claims or URLs');
 }
 if (home.includes('Markdown version')) fail('homepage still shows a Markdown version link');
+if (home.includes('Playbooks from past rooms are on the way.')) {
+  fail('homepage still shows the empty Playbooks placeholder');
+}
+if (!home.includes('Practical marketing plays, curated from marketers on X.')) {
+  fail('homepage is missing the Playbooks intro');
+}
+if (!home.includes('See all playbooks')) fail('homepage is missing the full Playbooks link');
+{
+  const previewHrefs = [...home.matchAll(/href="(\/playbooks\/[^"]+)"/g)].map((match) => match[1]);
+  const uniquePreview = [...new Set(previewHrefs)];
+  if (uniquePreview.length === 0) fail('homepage is missing playbook previews');
+  if (uniquePreview.length > 3) fail('homepage previews more than the latest three playbooks');
+}
 if (!home.includes('Partner with us')) fail('Partner with us missing');
 if (!home.includes('guava-wordmark-tone-white.svg')) fail('homepage is missing the Guava wordmark SVG');
 if (!home.includes('Marketers in the Arena')) fail('homepage is missing the sub-brand name');
@@ -191,6 +215,12 @@ if (!cdmx.includes('Stellar × Myosin')) fail('Mexico City page is missing the S
 
 const llms = read(join(dist, 'llms.txt'));
 if (!llms.includes('/about')) fail('llms.txt is missing /about');
+if (llms.includes('Playbooks from past rooms are on the way.')) {
+  fail('llms.txt still shows the empty Playbooks placeholder');
+}
+if (!llms.includes('Practical marketing plays, curated from marketers on X.')) {
+  fail('llms.txt is missing the Playbooks intro');
+}
 if (llms.includes('lisbon')) fail('llms.txt still mentions Lisbon');
 if (/draft-/.test(llms)) fail('llms.txt still lists draft URLs');
 if (llms.includes('Date TBA')) fail('llms.txt still shows Date TBA');
@@ -202,6 +232,7 @@ if (/draft-/.test(rss)) fail('RSS still lists draft URLs');
 const sitemap = files.filter((file) => file.includes('sitemap')).map(read).join('\n');
 if (sitemap.toLowerCase().includes('lisbon')) fail('sitemap still mentions Lisbon');
 if (!sitemap.includes('/about')) fail('sitemap is missing /about');
+if (!sitemap.includes('/playbooks')) fail('sitemap is missing /playbooks');
 if (/draft-/.test(sitemap)) fail('sitemap still lists draft URLs');
 if (sitemap.includes('buenos-aires-2024') || sitemap.includes('seoul-2026')) {
   fail('sitemap still lists outdated room URLs');
@@ -346,6 +377,97 @@ for (const [source, destination] of Object.entries(draftRedirects)) {
 const astro = read(join(root, 'astro.config.mjs'));
 for (const path of ['/miami', '/cdmx', '/recap', '/rooms/lisbon-2026', '/rooms/lisbon-2026.md', ...Object.keys(draftRedirects), ...Object.keys(renamedRedirects)]) {
   if (!astro.includes(`'${path}'`)) fail(`astro.config.mjs is missing redirect ${path}`);
+}
+
+try {
+  validatePlaybooks();
+} catch (error) {
+  fail(error instanceof Error ? error.message : String(error));
+}
+
+const playbookPages = [
+  {
+    slug: 'faq-page-for-ai-answers',
+    title: 'Write the FAQ Page AI Keeps Getting Wrong',
+    author: 'Ryan Law',
+    handle: '@thinking_slow',
+    affiliation: 'Ahrefs',
+    sourceUrl: 'https://x.com/thinking_slow/status/2133154934237360369',
+    excerpt: 'Cheapest AI-visibility test you can run this week.',
+  },
+  {
+    slug: 'positive-reply-to-booked-call-ladder',
+    title: 'Positive-Reply Booking Ladder',
+    author: 'Eric Nowoslawski',
+    handle: '@ENowoslawski',
+    sourceUrl: 'https://x.com/ENowoslawski/status/2128520094074474923',
+    excerpt: 'Never just remind someone they said yes.',
+  },
+  {
+    slug: 'pain-signal-list-building',
+    title: 'Build Lists From Public Pain, Not Generic Signals',
+    author: 'Eric Nowoslawski',
+    handle: '@ENowoslawski',
+    sourceUrl: 'https://x.com/ENowoslawski/status/2131811501887402386',
+    excerpt: 'the more specific the visible pain, the shorter the pitch can be.',
+  },
+];
+
+const playbooksIndex = existsSync(join(dist, 'playbooks/index.html'))
+  ? read(join(dist, 'playbooks/index.html'))
+  : '';
+if (playbooksIndex.includes('Playbooks from past rooms are on the way.')) {
+  fail('Playbooks index still shows the empty placeholder');
+}
+if (!playbooksIndex.includes('Practical marketing plays, curated from marketers on X.')) {
+  fail('Playbooks index is missing the intro');
+}
+if (!playbooksIndex.includes('not playbooks from past Marketers in the Arena rooms')) {
+  fail('Playbooks index is missing the curated-tactics note');
+}
+
+for (const playbook of playbookPages) {
+  const pagePath = join(dist, `playbooks/${playbook.slug}/index.html`);
+  const mdPath = join(dist, `playbooks/${playbook.slug}.md`);
+  if (!existsSync(pagePath) || !existsSync(mdPath)) continue;
+  const page = read(pagePath);
+  const markdown = read(mdPath);
+  if (!page.includes(playbook.title)) fail(`${playbook.slug} page is missing the title`);
+  if (!page.includes(playbook.author) || !page.includes(playbook.handle)) {
+    fail(`${playbook.slug} page is missing the original marketer credit`);
+  }
+  if (playbook.affiliation && !page.includes(playbook.affiliation)) {
+    fail(`${playbook.slug} page is missing the affiliation`);
+  }
+  if (!page.includes(playbook.sourceUrl)) fail(`${playbook.slug} page is missing the original X post`);
+  if (!page.includes(playbook.excerpt)) fail(`${playbook.slug} page is missing the original playbook copy`);
+  if (!page.includes('not playbooks from past Marketers in the Arena rooms')) {
+    fail(`${playbook.slug} page is missing the curated-tactics note`);
+  }
+  if (page.includes('Markdown version')) fail(`${playbook.slug} still shows a Markdown version link`);
+  if (!page.includes('rel="alternate"') || !page.includes(`href="/playbooks/${playbook.slug}.md"`)) {
+    fail(`${playbook.slug} page is missing the markdown alternate link`);
+  }
+  if (!playbooksIndex.includes(playbook.author) || !playbooksIndex.includes(playbook.handle)) {
+    fail(`Playbooks index card is missing credit for ${playbook.slug}`);
+  }
+  if (!home.includes(playbook.title)) fail(`homepage preview is missing ${playbook.slug}`);
+  if (!markdown.includes(playbook.title) || !markdown.includes(playbook.sourceUrl) || !markdown.includes(playbook.excerpt)) {
+    fail(`${playbook.slug} markdown is missing title, source, or original copy`);
+  }
+  if (!llms.includes(`/playbooks/${playbook.slug}`)) fail(`llms.txt is missing ${playbook.slug}`);
+  if (!llms.includes(`/playbooks/${playbook.slug}.md`)) fail(`llms.txt is missing markdown for ${playbook.slug}`);
+  if (!rss.includes(`/playbooks/${playbook.slug}`)) fail(`RSS is missing ${playbook.slug}`);
+  if (!sitemap.includes(`/playbooks/${playbook.slug}`)) fail(`sitemap is missing ${playbook.slug}`);
+}
+
+const draftPlaybook = join(dist, 'playbooks/draft-playbook/index.html');
+if (!existsSync(draftPlaybook)) fail('missing /playbooks/draft-playbook redirect page');
+else {
+  const draft = read(draftPlaybook);
+  if (!draft.includes('url=/playbooks') || !draft.includes('Redirecting to: /playbooks')) {
+    fail('/playbooks/draft-playbook is not a redirect to /playbooks');
+  }
 }
 
 if (failures.length) {
