@@ -15,6 +15,26 @@
       "permanent": true
     },
     {
+      "source": "/rooms/buenos-aires-2024",
+      "destination": "/rooms/buenos-aires-2025",
+      "permanent": true
+    },
+    {
+      "source": "/rooms/buenos-aires-2024.md",
+      "destination": "/rooms/buenos-aires-2025.md",
+      "permanent": true
+    },
+    {
+      "source": "/rooms/seoul-2026",
+      "destination": "/rooms/seoul-2025",
+      "permanent": true
+    },
+    {
+      "source": "/rooms/seoul-2026.md",
+      "destination": "/rooms/seoul-2025.md",
+      "permanent": true
+    },
+    {
       "source": "/playbooks/draft-playbook",
       "destination": "/playbooks",
       "permanent": true

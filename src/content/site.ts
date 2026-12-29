@@ -65,48 +65,59 @@ export type Room = {
 
 export const rooms: Room[] = [
   {
-    slug: 'buenos-aires-2024',
-    city: 'Buenos Aires',
-    yearLabel: '2024',
-    dateLabel: '2024',
-    status: 'Completed',
-    startDate: '2024',
-    summary:
-      'The inaugural edition launched in Buenos Aires and brought together LATAM crypto and fintech marketers.',
-    locationName: 'Buenos Aires',
-    facts: [
-      { label: 'Edition', value: 'Inaugural edition, listed as Argentina 2024' },
-    ],
-  },
-  {
     slug: 'new-york',
     city: 'New York',
-    yearLabel: 'Second edition',
+    yearLabel: 'First edition',
     dateLabel: 'June 26, 2025',
     status: 'Completed',
     startDate: '2025-06-26',
     endDate: '2025-06-26',
     summary:
-      'The second edition brought together 250+ attendees in New York for GTM sessions and ecosystem networking.',
-    locationName: 'New York',
+      'The first edition was an intimate summit at Public Records in Brooklyn, with 99+ guests and 15+ speakers. Two live Marketing Roasts brought a panel of senior operators together to critique real crypto marketing projects.',
+    locationName: 'Public Records',
+    locationAddress: 'Brooklyn',
     facts: [
-      { label: 'Edition', value: 'Second edition' },
-      { label: 'Attendance', value: '250+ attendees' },
+      { label: 'Edition', value: 'First edition' },
+      { label: 'Date', value: 'June 26, 2025' },
+      { label: 'Guests', value: '99+ guests' },
+      { label: 'Speakers', value: '15+ speakers' },
+      { label: 'Venue', value: 'Public Records in Brooklyn' },
     ],
   },
   {
-    slug: 'seoul-2026',
+    slug: 'seoul-2025',
     city: 'Seoul',
-    yearLabel: '2026',
-    dateLabel: '2026',
+    yearLabel: 'Second edition',
+    dateLabel: 'September 24, 2025',
     status: 'Completed',
-    startDate: '2026',
+    startDate: '2025-09-24',
+    endDate: '2025-09-24',
     summary:
-      'The Seoul edition brought Asian crypto operators and founders together for marketing talks and live roasts, a showcase of the region’s strongest builders in fintech.',
+      'The second edition was Off The Record, an invite-only creator dinner during Korea Blockchain Week, bringing together Web3 creators, traders and marketing leads. Presented by Stellar × Cookie3 × Myosin.',
     locationName: 'Seoul',
     facts: [
-      { label: 'Year', value: '2026' },
-      { label: 'Format', value: 'Marketing talks and live roasts' },
+      { label: 'Edition', value: 'Second edition' },
+      { label: 'Date', value: 'September 24, 2025' },
+      { label: 'Format', value: 'Off The Record invite-only creator dinner during Korea Blockchain Week' },
+      { label: 'Presented by', value: 'Stellar × Cookie3 × Myosin' },
+    ],
+  },
+  {
+    slug: 'buenos-aires-2025',
+    city: 'Buenos Aires',
+    yearLabel: 'Third edition',
+    dateLabel: 'November 20, 2025',
+    status: 'Completed',
+    startDate: '2025-11-20',
+    endDate: '2025-11-20',
+    summary:
+      'The third edition was a summit at Artlab, with 200+ attendees and local speakers on hyperinflation, dollarization and stablecoin adoption.',
+    locationName: 'Artlab',
+    facts: [
+      { label: 'Edition', value: 'Third edition' },
+      { label: 'Date', value: 'November 20, 2025' },
+      { label: 'Attendance', value: '200+ attendees' },
+      { label: 'Venue', value: 'Artlab' },
     ],
   },
   {
@@ -118,7 +129,7 @@ export const rooms: Room[] = [
     startDate: '2026-05-04',
     endDate: '2026-05-04',
     summary:
-      'A single-day room at The Loft in Miami Beach. Marketers in the Arena returned to Miami for its third edition, with keynotes, panels, and live roasting sessions. Presented by Myosin × Stellar.',
+      'A single-day room at The Loft in Miami Beach. Marketers in the Arena gathered in Miami for its fourth edition, with keynotes, panels, and live roasting sessions. Presented by Myosin × Stellar.',
     locationName: 'The Loft',
     locationAddress: '605 Lincoln Rd #420, Miami Beach, FL',
     facts: [

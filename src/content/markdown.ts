@@ -55,6 +55,7 @@ export function aboutMarkdown() {
     '',
     '## Partner credits',
     '',
+    '- Seoul: Presented by Stellar × Cookie3 × Myosin',
     '- Miami: Presented by Myosin × Stellar',
     '- Mexico City: Hosts: Stellar × Myosin',
     '',
