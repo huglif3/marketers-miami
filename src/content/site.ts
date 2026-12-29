@@ -76,7 +76,6 @@ export const rooms: Room[] = [
     locationName: 'Buenos Aires',
     facts: [
       { label: 'Edition', value: 'Inaugural edition, listed as Argentina 2024' },
-      { label: 'Report', value: 'Coming' },
     ],
   },
   {
@@ -93,7 +92,6 @@ export const rooms: Room[] = [
     facts: [
       { label: 'Edition', value: 'Second edition' },
       { label: 'Attendance', value: '250+ attendees' },
-      { label: 'Report', value: 'Coming soon' },
     ],
   },
   {
@@ -109,7 +107,6 @@ export const rooms: Room[] = [
     facts: [
       { label: 'Year', value: '2026' },
       { label: 'Format', value: 'Marketing talks and live roasts' },
-      { label: 'Report', value: 'Coming' },
     ],
   },
   {

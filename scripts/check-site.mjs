@@ -178,12 +178,19 @@ if (!newYork.includes('/rooms/new-york')) fail('New York URL changed');
 const newYorkMd = read(join(dist, 'rooms/new-york.md'));
 if (!newYorkMd.includes('June 26, 2025')) fail('New York markdown is missing June 26, 2025');
 if (!newYorkMd.includes('Status: Completed')) fail('New York markdown is missing Completed status');
+if (/Report:\s*Coming/i.test(newYorkMd) || newYork.includes('Coming soon')) {
+  fail('New York still shows a placeholder Report row');
+}
 
 for (const slug of ['buenos-aires-2024', 'seoul-2026']) {
   const page = read(join(dist, `rooms/${slug}/index.html`));
+  const markdown = read(join(dist, `rooms/${slug}.md`));
   if (page.includes('Report coming')) fail(`${slug} still shows Report coming`);
   if (!page.includes('Completed')) fail(`${slug} is missing Completed status`);
   if (page.includes('Markdown version')) fail(`${slug} still shows a Markdown version link`);
+  if (page.includes('>Coming<') || /Report:\s*Coming/i.test(markdown)) {
+    fail(`${slug} still shows a placeholder Report row`);
+  }
 }
 
 if (llms.includes('Report coming')) fail('llms.txt still shows Report coming');
