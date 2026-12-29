@@ -13,9 +13,10 @@ interface Props {
   title: string;
   description?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  markdownHref?: string;
 }
 
-const { title, description = site.description, jsonLd } = Astro.props;
+const { title, description = site.description, jsonLd, markdownHref } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
 const graph = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
@@ -29,7 +30,9 @@ const graph = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical.href} />
-    <link rel="icon" href="/favicon.png" type="image/png" />
+    {markdownHref && <link rel="alternate" type="text/markdown" href={markdownHref} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />

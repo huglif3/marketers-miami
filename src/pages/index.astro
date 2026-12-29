@@ -8,19 +8,15 @@ const description = site.description;
 
 <Base title={site.name} description={description} jsonLd={organizationNode()}>
   <div class="shell">
-    <p class="eyebrow">Event series</p>
+    <p class="eyebrow">A Grow With Guava series</p>
     <h1>Where builders meet growth.</h1>
     <p class="lede">{description}</p>
-    <div class="chip-row">
-      <span class="chip">Produced by Grow With Guava</span>
-      <span class="chip">Presented by Myosin × Stellar</span>
-    </div>
     <p>
-      <a class="chip" href={`mailto:${site.email}`}>Partner with us</a>
+      <a class="button" href={`mailto:${site.email}`}>Partner with us</a>
     </p>
 
     <h2>Rooms</h2>
-    <p class="quiet">Each edition uses only what the existing pages already say. Gaps stay marked.</p>
+    <p class="quiet">Past and recent rooms from the series.</p>
     <ul class="card-list">
       {rooms.map((room) => (
         <li>
@@ -29,7 +25,7 @@ const description = site.description;
               <h3>{room.city}</h3>
               <span class="kicker">{room.status}</span>
             </div>
-            <p>{room.dateLabel}</p>
+            {room.dateLabel && <p>{room.dateLabel}</p>}
           </a>
         </li>
       ))}
@@ -40,19 +36,19 @@ const description = site.description;
       <li>
         <a class="card" href="/playbooks">
           <h3>Playbooks</h3>
-          <p>Draft placeholders. Real playbooks are not in the repository yet.</p>
+          <p>Playbooks from past rooms are on the way.</p>
         </a>
       </li>
       <li>
         <a class="card" href="/blog">
           <h3>Blog</h3>
-          <p>Four draft types: Room Notes, Roast Breakdowns, Episode Playbooks, and Local Market Guides.</p>
+          <p>Room notes, roast breakdowns, and market guides are on the way.</p>
         </a>
       </li>
       <li>
         <a class="card" href="/podcast">
           <h3>Podcast</h3>
-          <p>AI Enabled Marketers. The episode listed here is a draft placeholder.</p>
+          <p>AI Enabled Marketers. Episodes are on the way.</p>
         </a>
       </li>
     </ul>

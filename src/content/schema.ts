@@ -8,7 +8,7 @@ export function organizationNode() {
     url: site.url,
     email: site.email,
     description: site.description,
-    logo: `${site.url}/favicon.png`,
+    logo: `${site.url}/icon-512.png`,
     sameAs: [site.x.url],
   };
 }
@@ -42,7 +42,6 @@ export function articleNode(entry: Entry, path: string) {
     headline: entry.title,
     description: entry.summary,
     url: `${site.url}${path}`,
-    creativeWorkStatus: 'Draft',
     author: { '@id': `${site.url}/#organization` },
     publisher: { '@id': `${site.url}/#organization` },
     articleSection: entry.type,
@@ -55,10 +54,8 @@ export function podcastSeriesNode() {
     '@id': `${site.url}/podcast#series`,
     name: 'AI Enabled Marketers',
     url: `${site.url}/podcast`,
-    description:
-      'Draft series page for AI Enabled Marketers. Episodes on this preview are placeholders.',
+    description: 'AI Enabled Marketers. Episodes from the series are on the way.',
     webFeed: `${site.url}/rss.xml`,
     creator: { '@id': `${site.url}/#organization` },
-    creativeWorkStatus: 'Draft',
   };
 }

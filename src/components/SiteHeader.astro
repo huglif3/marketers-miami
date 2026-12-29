@@ -5,6 +5,7 @@ const links = [
   { href: '/playbooks', label: 'Playbooks' },
   { href: '/blog', label: 'Blog' },
   { href: '/podcast', label: 'Podcast' },
+  { href: '/about', label: 'About' },
 ];
 
 function current(href: string) {
@@ -15,8 +16,15 @@ function current(href: string) {
 <header class="site-header">
   <div class="shell header-inner">
     <a class="brand" href="/">
-      <img src="/favicon.png" width="198" height="158" alt="" />
-      <span>Marketers in the Arena</span>
+      <img
+        class="brand-wordmark"
+        src="/brand/guava-wordmark-tone-white.svg"
+        width="506"
+        height="180"
+        alt="Guava"
+      />
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-name">Marketers in the Arena</span>
     </a>
     <nav class="nav" aria-label="Primary">
       {links.map((link) => (

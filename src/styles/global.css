@@ -1,18 +1,16 @@
 :root {
   --bg: #171719;
-  --bg-raise: #1f1f22;
-  --bg-soft: #26262a;
-  --text: #f3f1eb;
-  --muted: #c9c6be;
-  --faint: #9c998f;
-  --line: #34343a;
-  --accent: #f3f1eb;
-  --todo-bg: #3a3220;
-  --todo-text: #f6e7c0;
-  --todo-line: #8d7340;
-  --draft-bg: #243038;
-  --draft-text: #d5e4ea;
-  --draft-line: #5d7884;
+  --bg-raise: #222224;
+  --bg-soft: #222224;
+  --ink: #0b0b0c;
+  --paper: #f4f3ee;
+  --text: #f4f3ee;
+  --muted: #d4d1c8;
+  --faint: #b7b3a8;
+  --line: #343438;
+  --pink: #ff4d8d;
+  --green: #c8fa4b;
+  --accent: #c8fa4b;
   --space: clamp(1rem, 4vw, 1.5rem);
   --measure: 42rem;
   --wide: 52rem;
@@ -57,7 +55,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--text);
+  outline: 2px solid var(--green);
   outline-offset: 3px;
 }
 
@@ -66,8 +64,8 @@ a:hover {
   left: var(--space);
   top: 0;
   transform: translateY(-120%);
-  background: var(--text);
-  color: var(--bg);
+  background: var(--green);
+  color: var(--ink);
   padding: 0.6rem 0.9rem;
   z-index: 10;
 }
@@ -97,17 +95,32 @@ a:hover {
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.85rem;
+  min-height: 44px;
   text-decoration: none;
-  font-family: "Space Grotesk", Inter, sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  color: var(--paper);
 }
 
-.brand img {
-  width: 40px;
-  height: auto;
-  border-radius: 8px;
+.brand-wordmark {
+  width: auto;
+  height: 1.7rem;
+  flex: 0 0 auto;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 1.35rem;
+  background: var(--line);
+  flex: 0 0 auto;
+}
+
+.brand-name {
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--paper);
 }
 
 .nav {
@@ -125,8 +138,12 @@ a:hover {
   align-items: center;
 }
 
+.nav a:hover,
 .nav a[aria-current="page"] {
-  color: var(--text);
+  color: var(--green);
+}
+
+.nav a[aria-current="page"] {
   text-decoration: underline;
 }
 
@@ -174,10 +191,14 @@ p {
 
 .eyebrow {
   margin: 0 0 0.55rem;
-  color: var(--faint);
+  color: var(--pink);
   font-size: 0.78rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+.eyebrow a {
+  color: var(--green);
 }
 
 .meta-row,
@@ -201,6 +222,25 @@ p {
   text-decoration: none;
 }
 
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--ink);
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  color: var(--ink);
+  filter: brightness(1.04);
+}
+
 .card-list,
 .stack {
   display: grid;
@@ -220,7 +260,8 @@ p {
 }
 
 .card:hover {
-  border-color: #55555c;
+  border-color: var(--green);
+  color: var(--text);
 }
 
 .card p,
@@ -264,35 +305,6 @@ p {
 
 .facts dd {
   margin: 0;
-}
-
-.todo,
-.draft-banner {
-  margin: 1rem 0;
-  padding: 0.85rem 0.95rem;
-  border-radius: 12px;
-}
-
-.todo {
-  background: var(--todo-bg);
-  color: var(--todo-text);
-  border: 1px solid var(--todo-line);
-}
-
-.draft-banner {
-  background: var(--draft-bg);
-  color: var(--draft-text);
-  border: 1px solid var(--draft-line);
-}
-
-.todo strong,
-.draft-banner strong {
-  font-family: "Space Grotesk", Inter, sans-serif;
-}
-
-.todo p,
-.draft-banner p {
-  margin: 0.25rem 0 0;
 }
 
 .side-note {
@@ -441,10 +453,26 @@ details li {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+  color: var(--green);
 }
 
 .site-footer a {
-  color: var(--muted);
+  color: var(--green);
+}
+
+@media (max-width: 640px) {
+  .brand {
+    flex-wrap: wrap;
+    row-gap: 0.45rem;
+  }
+
+  .brand-wordmark {
+    height: 1.5rem;
+  }
+
+  .brand-name {
+    font-size: 1rem;
+  }
 }
 
 @media (max-width: 390px) {

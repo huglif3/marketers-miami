@@ -2,15 +2,16 @@ export const site = {
   name: 'Marketers in the Arena',
   url: 'https://marketersarena.com',
   description:
-    'A curated room where CMOs and operators give real feedback — and the work actually gets done.',
+    'A curated room where CMOs and operators give real feedback, and the work actually gets done.',
   email: 'stef@growwithguava.com',
   producer: 'Grow With Guava',
+  seriesLine: 'A Grow With Guava series.',
+  about:
+    'Marketers in the Arena is a Grow With Guava series: curated rooms where CMOs and operators give real feedback, and the work actually gets done. Every leap is sweeter with the right people in the room.',
   x: {
     handle: '@GuavaGlobal',
     url: 'https://x.com/GuavaGlobal',
   },
-  linkedinTodo:
-    'TODO: LinkedIn URL for the Grow With Guava company page is not in this repository.',
 } as const;
 
 export type AgendaRow = {
@@ -45,7 +46,7 @@ export type Room = {
   slug: string;
   city: string;
   yearLabel: string;
-  dateLabel: string;
+  dateLabel?: string;
   status: string;
   summary: string;
   startDate?: string;
@@ -53,87 +54,71 @@ export type Room = {
   locationName?: string;
   locationAddress?: string;
   facts: Fact[];
-  todos: string[];
   agenda?: AgendaRow[];
   agendaNote?: string;
   people?: Person[];
   peopleNote?: string;
   quotes?: Quote[];
   more?: { title: string; paragraphs: string[] }[];
-  sideNote?: { title: string; paragraphs: string[] };
   venueImage?: { src: string; alt: string };
 };
 
 export const rooms: Room[] = [
   {
-    slug: 'buenos-aires-2024',
-    city: 'Buenos Aires',
-    yearLabel: '2024',
-    dateLabel: '2024',
-    status: 'Report coming',
-    startDate: '2024',
-    summary:
-      'The case studies page calls this the inaugural edition. It launched in Buenos Aires and brought together LATAM crypto and fintech marketers. The impact report is marked coming.',
-    locationName: 'Buenos Aires',
-    facts: [
-      { label: 'Edition', value: 'Inaugural edition, listed as Argentina 2024' },
-      { label: 'Report', value: 'Marked “Coming” on the case studies page' },
-    ],
-    todos: [
-      'TODO: month, day, venue, and attendance are not in this repository.',
-      'TODO: photo locations are not in this repository.',
-    ],
-    sideNote: {
-      title: 'What this page does not add',
-      paragraphs: [
-        'The Miami page lists Buenos Aires among past editions, next to Mexico City and Seoul. No program, speaker list, or quotes for this edition are in the repository.',
-      ],
-    },
-  },
-  {
     slug: 'new-york',
     city: 'New York',
-    yearLabel: 'Year not in the repository',
-    dateLabel: 'Date TBA',
-    status: 'Report coming',
+    yearLabel: 'First edition',
+    dateLabel: 'June 26, 2025',
+    status: 'Completed',
+    startDate: '2025-06-26',
+    endDate: '2025-06-26',
     summary:
-      'The case studies page calls this the second edition. It says the room brought together 250+ attendees in New York for GTM sessions and ecosystem networking. The date is listed as TBA and the impact report as coming soon.',
-    locationName: 'New York',
+      'The first edition was an intimate summit at Public Records in Brooklyn, with 99+ guests and 15+ speakers. Two live Marketing Roasts brought a panel of senior operators together to critique real crypto marketing projects.',
+    locationName: 'Public Records',
+    locationAddress: 'Brooklyn',
     facts: [
-      { label: 'Edition', value: 'Second edition, on the case studies page' },
-      { label: 'Date', value: 'TBA' },
-      { label: 'Attendance', value: '250+ attendees, as written on the case studies page' },
-      { label: 'Report', value: 'Coming soon' },
-    ],
-    todos: [
-      'TODO: the year, venue, and photo locations are not in this repository.',
+      { label: 'Edition', value: 'First edition' },
+      { label: 'Date', value: 'June 26, 2025' },
+      { label: 'Guests', value: '99+ guests' },
+      { label: 'Speakers', value: '15+ speakers' },
+      { label: 'Venue', value: 'Public Records in Brooklyn' },
     ],
   },
   {
-    slug: 'seoul-2026',
+    slug: 'seoul-2025',
     city: 'Seoul',
-    yearLabel: '2026',
-    dateLabel: '2026',
-    status: 'Report coming',
-    startDate: '2026',
+    yearLabel: 'Second edition',
+    dateLabel: 'September 24, 2025',
+    status: 'Completed',
+    startDate: '2025-09-24',
+    endDate: '2025-09-24',
     summary:
-      'The case studies page says the Seoul edition brought Asian crypto operators and founders together for marketing talks and live roasts, and calls it a showcase of the region’s strongest builders in fintech. The impact report is marked coming.',
+      'The second edition was Off The Record, an invite-only creator dinner during Korea Blockchain Week, bringing together Web3 creators, traders and marketing leads. Presented by Stellar × Cookie3 × Myosin.',
     locationName: 'Seoul',
     facts: [
-      { label: 'Year', value: '2026, on the case studies page' },
-      { label: 'Format named there', value: 'Marketing talks and live roasts' },
-      { label: 'Report', value: 'Marked “Coming”' },
+      { label: 'Edition', value: 'Second edition' },
+      { label: 'Date', value: 'September 24, 2025' },
+      { label: 'Format', value: 'Off The Record invite-only creator dinner during Korea Blockchain Week' },
+      { label: 'Presented by', value: 'Stellar × Cookie3 × Myosin' },
     ],
-    todos: [
-      'TODO: month, day, venue, and attendance are not in this repository.',
-      'TODO: photo locations are not in this repository.',
+  },
+  {
+    slug: 'buenos-aires-2025',
+    city: 'Buenos Aires',
+    yearLabel: 'Third edition',
+    dateLabel: 'November 20, 2025',
+    status: 'Completed',
+    startDate: '2025-11-20',
+    endDate: '2025-11-20',
+    summary:
+      'The third edition was a summit at Artlab, with 200+ attendees and local speakers on hyperinflation, dollarization and stablecoin adoption.',
+    locationName: 'Artlab',
+    facts: [
+      { label: 'Edition', value: 'Third edition' },
+      { label: 'Date', value: 'November 20, 2025' },
+      { label: 'Attendance', value: '200+ attendees' },
+      { label: 'Venue', value: 'Artlab' },
     ],
-    sideNote: {
-      title: 'Side note',
-      paragraphs: [
-        'TODO: a dinner attendance figure for Seoul is not in this repository, so it is not stated here. This note stays a side note. The room described in the repository is the marketing talks and live roasts above.',
-      ],
-    },
   },
   {
     slug: 'miami-2026',
@@ -144,7 +129,7 @@ export const rooms: Room[] = [
     startDate: '2026-05-04',
     endDate: '2026-05-04',
     summary:
-      'A single-day room at The Loft in Miami Beach. The impact report says Marketers in the Arena returned to Miami for its third edition, with keynotes, panels, and live roasting sessions. Presented by Myosin × Stellar. Produced by Grow With Guava.',
+      'A single-day room at The Loft in Miami Beach. Marketers in the Arena gathered in Miami for its fourth edition, with keynotes, panels, and live roasting sessions. Presented by Myosin × Stellar.',
     locationName: 'The Loft',
     locationAddress: '605 Lincoln Rd #420, Miami Beach, FL',
     facts: [
@@ -157,10 +142,6 @@ export const rooms: Room[] = [
       },
       { label: 'Presented by', value: 'Myosin × Stellar' },
       { label: 'Registration', value: 'Apply at luma.com/sfbkbfqb', href: 'https://luma.com/sfbkbfqb' },
-    ],
-    todos: [
-      'TODO: attendance is not shown here. The impact report has a check-in figure, and this preview leaves it as a placeholder until it is confirmed.',
-      'TODO: photo locations are not shown. The impact report says professional photography was captured. It does not caption where each photo was taken.',
     ],
     agendaNote: 'Program as listed on the Miami event page for May 4.',
     agenda: [
@@ -196,7 +177,7 @@ export const rooms: Room[] = [
       { time: '6:00 PM', title: 'Close' },
     ],
     peopleNote:
-      'The event page says 19 confirmed. Lindsay Poss is named on the impact report and is not in that list of 19. Both are kept, with the source named.',
+      'The event page says 19 confirmed. Lindsay Poss is named on the impact report and is not in that list of 19.',
     people: [
       { name: 'Matt Bond', role: 'Innovation, Myosin', bio: 'Opening keynote: What is Myosin & Hivemind. The event page calls him an award-winning creative strategist.' },
       { name: 'Nick Fouriezos', role: 'Founder and CMO, Scalable Storytelling', bio: 'Former DC correspondent. The event page says he led marketing for crypto startups with $200M+ in raises. Judge on both roasts.' },
@@ -239,7 +220,7 @@ export const rooms: Room[] = [
         ],
       },
       {
-        title: 'Impact report notes, without attendance or photo locations',
+        title: 'Impact report notes',
         paragraphs: [
           'The impact report lists 514 RSVPs, 519 emails collected via form and Luma, 408 unique companies, and 19 speakers. It lists an overall rating of 5.0/5 and a workshop rating of 5.0. It says two recap videos were produced, one for Stellar ecosystem distribution and one for Myosin, and that 100+ professional photos were captured.',
           'Audience profile on that report, from Luma form responses: Founder / CEO 31.1%, CMO / VP Marketing 8.4%, Growth / GTM Lead 6.7%, other roles 53.9%.',
@@ -260,12 +241,12 @@ export const rooms: Room[] = [
     startDate: '2026-06-17',
     endDate: '2026-06-17',
     summary:
-      'An application-gated day in Mexico City, the day after Stablecoin Conference LATAM. The event page describes an intimate gathering for founders, marketers, ecosystem builders, and growth operators in crypto, fintech, and emerging technology. Hosted by Stellar × Myosin. Produced by Grow With Guava.',
+      'An application-gated day in Mexico City, the day after Stablecoin Conference LATAM. An intimate gathering for founders, marketers, ecosystem builders, and growth operators in crypto, fintech, and emerging technology. Hosts: Stellar × Myosin.',
     locationName: 'Universidad de la Libertad',
     locationAddress: 'Av. Constituyentes 1100, Lomas Altas, Miguel Hidalgo, 11950 Ciudad de México',
     venueImage: {
       src: '/media/venue/universidad-de-la-libertad.jpg',
-      alt: 'Photograph used on the CDMX event page for Universidad de la Libertad. The file in the repository is not captioned with a more specific location.',
+      alt: 'Universidad de la Libertad, the Mexico City venue.',
     },
     facts: [
       { label: 'Date', value: 'June 17, 2026' },
@@ -281,10 +262,6 @@ export const rooms: Room[] = [
       { label: 'Access', value: 'Free, and application-gated. Spots are described as limited and curated.' },
       { label: 'Languages', value: 'The page is bilingual, Spanish and English.' },
       { label: 'Registration', value: 'Luma event evt-QCtdTFSFmJA7EKc', href: 'https://luma.com/event/evt-QCtdTFSFmJA7EKc' },
-    ],
-    todos: [
-      'TODO: attendance is not shown. The media kit and the impact report disagree, so this preview leaves the figure blank.',
-      'TODO: photo locations are not shown. The venue photograph is the one already on the CDMX page. The repository does not caption a room or spot inside the building.',
     ],
     agendaNote:
       'Agenda from the CDMX event page, in the English labels stored with the page. Session titles that were written in Spanish are kept in Spanish.',
@@ -342,7 +319,7 @@ export const rooms: Room[] = [
         ],
       },
       {
-        title: 'Impact report notes, without attendance or photo locations',
+        title: 'Impact report notes',
         paragraphs: [
           'The report calls the day an experiment with a local university, a media team, and a venture studio. It says the strongest signal was density rather than scale, and that the main friction points were show rate and timeliness in planning.',
           'Figures on that report that are not check-in attendance: 279 approved applications, 150+ companies registered, 195 flagged with active interest in Stellar, 39 already building on Stellar, and 47 who wanted to learn more. It says 14 speakers. The event page names 15 people.',
@@ -356,25 +333,6 @@ export const rooms: Room[] = [
       },
     ],
   },
-  {
-    slug: 'lisbon-2026',
-    city: 'Lisbon',
-    yearLabel: '2026',
-    dateLabel: 'October 2026',
-    status: 'Coming soon',
-    startDate: '2026-10',
-    summary:
-      'The home page lists Lisbon as edition 04, October 2026, coming soon. No venue, program, or host note for this edition is in the repository.',
-    locationName: 'Lisbon',
-    facts: [
-      { label: 'When', value: 'October 2026' },
-      { label: 'Status on the current home page', value: 'Coming soon' },
-    ],
-    todos: [
-      'TODO: the day, venue, producer credit, and attendance are not in this repository.',
-      'TODO: photo locations are not in this repository.',
-    ],
-  },
 ];
 
 export type Entry = {
@@ -385,56 +343,11 @@ export type Entry = {
   summary: string;
 };
 
-export const playbooks: Entry[] = [
-  {
-    slug: 'draft-playbook',
-    title: 'Draft playbook',
-    section: 'playbook',
-    type: 'Playbook',
-    summary: 'Placeholder. A real playbook is not in this repository yet.',
-  },
-];
+export const playbooks: Entry[] = [];
 
-export const posts: Entry[] = [
-  {
-    slug: 'draft-room-note',
-    title: 'Draft room note',
-    section: 'blog',
-    type: 'Room Notes',
-    summary: 'Placeholder for a Room Note. No published note is in this repository yet.',
-  },
-  {
-    slug: 'draft-roast-breakdown',
-    title: 'Draft roast breakdown',
-    section: 'blog',
-    type: 'Roast Breakdowns',
-    summary: 'Placeholder for a Roast Breakdown. No published breakdown is in this repository yet.',
-  },
-  {
-    slug: 'draft-episode-playbook',
-    title: 'Draft episode playbook',
-    section: 'blog',
-    type: 'Episode Playbooks',
-    summary: 'Placeholder for an Episode Playbook. No published playbook is in this repository yet.',
-  },
-  {
-    slug: 'draft-local-market-guide',
-    title: 'Draft local market guide',
-    section: 'blog',
-    type: 'Local Market Guides',
-    summary: 'Placeholder for a Local Market Guide. No published guide is in this repository yet.',
-  },
-];
+export const posts: Entry[] = [];
 
-export const episodes: Entry[] = [
-  {
-    slug: 'draft-episode',
-    title: 'Draft episode',
-    section: 'podcast',
-    type: 'AI Enabled Marketers',
-    summary: 'Placeholder episode. No interview, audio, or transcript is in this repository yet.',
-  },
-];
+export const episodes: Entry[] = [];
 
 export function roomBySlug(slug: string) {
   return rooms.find((room) => room.slug === slug);
