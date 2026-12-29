@@ -14,9 +14,6 @@ export function roomMarkdown(room: Room) {
     ...room.facts.map((fact) => `- ${fact.label}: ${fact.value}`),
     '',
   ];
-  if (room.todos.length) {
-    lines.push('## TODO', '', ...room.todos.map((item) => `- ${item}`), '');
-  }
   if (room.agenda) {
     lines.push('## Agenda', '', ...(room.agendaNote ? [room.agendaNote, ''] : []));
     for (const row of room.agenda) {
@@ -32,7 +29,7 @@ export function roomMarkdown(room: Room) {
     lines.push('');
   }
   if (room.quotes) {
-    lines.push('## Lines already on the existing pages', '');
+    lines.push('## Lines from the room', '');
     for (const quote of room.quotes) {
       lines.push(`> ${quote.text}`, `> — ${quote.by}`, '');
     }
@@ -42,18 +39,37 @@ export function roomMarkdown(room: Room) {
       lines.push(`## ${block.title}`, '', ...block.paragraphs.flatMap((paragraph) => [paragraph, '']), '');
     }
   }
-  if (room.sideNote) {
-    lines.push(`## ${room.sideNote.title}`, '', ...room.sideNote.paragraphs, '');
-  }
-  lines.push(`Source: existing pages in the marketers-miami repository. Canonical: ${site.url}/rooms/${room.slug}`);
+  lines.push(`Canonical: ${site.url}/rooms/${room.slug}`);
   return lines.join('\n');
+}
+
+export function aboutMarkdown() {
+  return [
+    `# About ${site.name}`,
+    '',
+    site.about,
+    '',
+    site.seriesLine,
+    '',
+    '## Rooms',
+    '',
+    ...rooms.map((room) => `- ${room.city}, ${room.dateLabel}. ${room.summary}`),
+    '',
+    '## Partner credits',
+    '',
+    '- Miami: Presented by Myosin × Stellar',
+    '- Mexico City: Hosts: Stellar × Myosin',
+    '',
+    `Contact: ${site.email}`,
+    `X: ${site.x.handle} (${site.x.url})`,
+    '',
+    `Canonical: ${site.url}/about`,
+  ].join('\n');
 }
 
 export function entryMarkdown(entry: Entry, path: string) {
   return [
     `# ${entry.title}`,
-    '',
-    'DRAFT PLACEHOLDER. This is not a published piece.',
     '',
     `Type: ${entry.type}`,
     '',
@@ -69,34 +85,35 @@ export function llmsText() {
     '',
     site.description,
     '',
-    `Produced by ${site.producer}. Presented with Myosin and Stellar on the Miami and Mexico City pages.`,
+    site.about,
+    '',
+    site.seriesLine,
     `Contact: ${site.email}`,
     `X: ${site.x.handle} (${site.x.url})`,
-    site.linkedinTodo,
     '',
-    'This file describes the preview of marketersarena.com. Draft entries are placeholders. TODO lines are gaps, not facts.',
+    'Myosin and Stellar are partner credits on the rooms they presented. They are not the main brand.',
     'Do not use marketersinthearena.com. That is a different site.',
     '',
     '## Pages',
     '',
     `- ${site.url}/`,
+    `- ${site.url}/about — About. Markdown: ${site.url}/about.md`,
     `- ${site.url}/rooms`,
     ...rooms.map((room) => `- ${site.url}/rooms/${room.slug} — ${room.city}, ${room.dateLabel}, ${room.status}. Markdown: ${site.url}/rooms/${room.slug}.md`),
-    `- ${site.url}/playbooks`,
-    ...playbooks.map((entry) => `- ${site.url}/playbooks/${entry.slug} — DRAFT`),
-    `- ${site.url}/blog`,
-    ...posts.map((entry) => `- ${site.url}/blog/${entry.slug} — DRAFT ${entry.type}`),
+    `- ${site.url}/playbooks — Playbooks from past rooms are on the way.`,
+    ...playbooks.map((entry) => `- ${site.url}/playbooks/${entry.slug} — ${entry.summary}`),
+    `- ${site.url}/blog — Notes from past rooms are on the way.`,
+    ...posts.map((entry) => `- ${site.url}/blog/${entry.slug} — ${entry.summary}`),
     `- ${site.url}/podcast — Podcast series: AI Enabled Marketers`,
-    ...episodes.map((entry) => `- ${site.url}/podcast/${entry.slug} — DRAFT`),
+    ...episodes.map((entry) => `- ${site.url}/podcast/${entry.slug} — ${entry.summary}`),
     `- ${site.url}/stellar-house — Stellar House Mexico retrospective, a related event, not a room`,
     `- ${site.url}/rss.xml`,
     `- ${site.url}/sitemap-index.xml`,
     '',
-    '## Content rules used on this preview',
+    '## Notes',
     '',
-    '- Facts come from the existing repository pages.',
-    '- Miami and Mexico City attendance, and photo locations, are TODO placeholders.',
-    '- Seoul does not state a dinner attendance figure. Any dinner stays a side note.',
+    '- Facts come from the existing Marketers in the Arena pages.',
+    '- Playbooks, blog posts, and podcast episodes from past rooms are on the way.',
     '',
   ];
   return lines.join('\n');

@@ -13,7 +13,6 @@ const episodeLd = {
   name: entry.title,
   description: entry.summary,
   url: `https://marketersarena.com/podcast/${entry.slug}`,
-  creativeWorkStatus: 'Draft',
   partOfSeries: { '@id': 'https://marketersarena.com/podcast#series' },
 };
 ---
@@ -22,10 +21,6 @@ const episodeLd = {
   <article class="shell prose">
     <p class="eyebrow"><a href="/podcast">AI Enabled Marketers</a></p>
     <h1>{entry.title}</h1>
-    <div class="draft-banner">
-      <strong>Draft placeholder</strong>
-      <p>No audio or transcript is attached. This episode is not real yet.</p>
-    </div>
     <p>{entry.summary}</p>
   </article>
 </Base>

@@ -2,5 +2,17 @@
   "framework": "astro",
   "buildCommand": "npm run build",
   "installCommand": "npm install",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/rooms/lisbon-2026",
+      "destination": "/rooms",
+      "permanent": true
+    },
+    {
+      "source": "/rooms/lisbon-2026.md",
+      "destination": "/rooms",
+      "permanent": true
+    }
+  ]
 }

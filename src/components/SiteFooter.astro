@@ -6,11 +6,11 @@ import { site } from '../content/site';
   <div class="shell footer-inner">
     <div>
       <div>© 2026 {site.name}</div>
-      <div>Produced by {site.producer}</div>
+      <div>{site.seriesLine}</div>
     </div>
     <div class="footer-links">
+      <a href="/about">About</a>
       <a href={site.x.url}>{site.x.handle}</a>
-      <span>{site.linkedinTodo}</span>
       <a href={`mailto:${site.email}`}>Contact</a>
       <a href="/llms.txt">llms.txt</a>
       <a href="/rss.xml">RSS</a>

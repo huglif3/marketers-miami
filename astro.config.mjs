@@ -18,5 +18,7 @@ export default defineConfig({
     '/cdmx/kit': '/rooms/cdmx-2026',
     '/recap': '/rooms',
     '/recap/miami': '/rooms/miami-2026',
+    '/rooms/lisbon-2026': '/rooms',
+    '/rooms/lisbon-2026.md': '/rooms',
   },
 });

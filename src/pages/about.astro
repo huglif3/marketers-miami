@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import { organizationNode } from '../content/schema';
+import { rooms, site } from '../content/site';
+---
+
+<Base title="About" description={site.about} jsonLd={organizationNode()}>
+  <article class="shell prose">
+    <p class="eyebrow">About</p>
+    <h1>About</h1>
+    <p class="lede">{site.about}</p>
+    <p>{site.seriesLine}</p>
+    <p><a href="/about.md">Markdown version</a></p>
+
+    <h2>The rooms</h2>
+    <p>
+      The series has gathered marketers and operators in Buenos Aires, New York, Seoul, Miami, and Mexico City.
+      Each room page keeps the facts already published for that edition.
+    </p>
+    <ul class="card-list">
+      {rooms.map((room) => (
+        <li>
+          <a class="card" href={`/rooms/${room.slug}`}>
+            <div class="card-top">
+              <h3>{room.city}</h3>
+              <span class="kicker">{room.dateLabel}</span>
+            </div>
+            <p>{room.summary}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <h2>Partner credits</h2>
+    <p>
+      Grow With Guava is the series brand. Myosin and Stellar appear as partner credits on the rooms they presented.
+    </p>
+    <ul class="plain-list">
+      <li>Miami: Presented by Myosin × Stellar</li>
+      <li>Mexico City: Hosts: Stellar × Myosin</li>
+    </ul>
+
+    <h2>Stay in touch</h2>
+    <p>
+      Write to <a href={`mailto:${site.email}`}>{site.email}</a> or follow
+      <a href={site.x.url}>{site.x.handle}</a>.
+    </p>
+    <p>
+      <a class="button" href={`mailto:${site.email}`}>Partner with us</a>
+    </p>
+  </article>
+</Base>

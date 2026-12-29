@@ -4,11 +4,11 @@ import { organizationNode } from '../../content/schema';
 import { rooms } from '../../content/site';
 ---
 
-<Base title="Rooms" description="Editions of Marketers in the Arena that are already described in this repository." jsonLd={organizationNode()}>
+<Base title="Rooms" description="Editions of Marketers in the Arena, a Grow With Guava series." jsonLd={organizationNode()}>
   <div class="shell">
     <p class="eyebrow">Editions</p>
     <h1>Rooms</h1>
-    <p class="lede">One page per edition that the repository already names. Open a room for the program, the people, and the gaps.</p>
+    <p class="lede">One page per edition. Open a room for the program, the people, and the notes already published.</p>
     <ul class="card-list">
       {rooms.map((room) => (
         <li>
