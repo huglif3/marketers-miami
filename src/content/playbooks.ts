@@ -5,7 +5,14 @@ export type Playbook = CollectionEntry<'playbooks'>;
 export const playbooksIntro = 'Practical marketing plays, curated from marketers on X.';
 export const playbooksEmpty = 'New plays will land here as they are added.';
 export const playbooksNote =
-  'These are curated tactics from the original marketers. They were not written for this site, and they are not playbooks from past Marketers in the Arena rooms.';
+  'Our write-ups of tactics these marketers shared publicly, with credit and a link to each original post.';
+export const playbooksNoteShort =
+  'Our write-up of a tactic this marketer shared publicly, with credit and a link to the original post.';
+export const playbooksIndexLede = `${playbooksIntro} ${playbooksNote}`;
+
+export function keepHyphenatedWords(text: string) {
+  return text.replaceAll('write-ups', 'write\u2011ups').replaceAll('write-up', 'write\u2011up');
+}
 
 export async function getPlaybooks() {
   const entries = await getCollection('playbooks');
@@ -28,6 +35,10 @@ export function creditLine(playbook: Playbook) {
   return playbook.data.affiliation
     ? `${playbook.data.author} (${handle}), ${playbook.data.affiliation}`
     : `${playbook.data.author} (${handle})`;
+}
+
+export function inspiredByLine(playbook: Playbook) {
+  return `Inspired by ${creditLine(playbook)}`;
 }
 
 export function formatPlaybookDate(date: string) {

@@ -161,6 +161,7 @@ if (!home.includes('Practical marketing plays, curated from marketers on X.')) {
   fail('homepage is missing the Playbooks intro');
 }
 if (!home.includes('See all playbooks')) fail('homepage is missing the full Playbooks link');
+if (!home.includes('Inspired by')) fail('homepage playbook cards are missing Inspired by');
 {
   const previewHrefs = [...home.matchAll(/href="(\/playbooks\/[^"]+)"/g)].map((match) => match[1]);
   const uniquePreview = [...new Set(previewHrefs)];
@@ -220,6 +221,12 @@ if (llms.includes('Playbooks from past rooms are on the way.')) {
 }
 if (!llms.includes('Practical marketing plays, curated from marketers on X.')) {
   fail('llms.txt is missing the Playbooks intro');
+}
+if (!llms.includes('Our write-ups of tactics these marketers shared publicly, with credit and a link to each original post.')) {
+  fail('llms.txt is missing the write-up note');
+}
+if (llms.includes('not playbooks from past Marketers in the Arena rooms') || llms.includes('They were not written for this site')) {
+  fail('llms.txt still uses the old disclaimer');
 }
 if (llms.includes('lisbon')) fail('llms.txt still mentions Lisbon');
 if (/draft-/.test(llms)) fail('llms.txt still lists draft URLs');
@@ -422,8 +429,14 @@ if (playbooksIndex.includes('Playbooks from past rooms are on the way.')) {
 if (!playbooksIndex.includes('Practical marketing plays, curated from marketers on X.')) {
   fail('Playbooks index is missing the intro');
 }
-if (!playbooksIndex.includes('not playbooks from past Marketers in the Arena rooms')) {
-  fail('Playbooks index is missing the curated-tactics note');
+if (!playbooksIndex.includes('tactics these marketers shared publicly, with credit and a link to each original post.')) {
+  fail('Playbooks index is missing the write-up note');
+}
+if (playbooksIndex.includes('not playbooks from past Marketers in the Arena rooms') || playbooksIndex.includes('They were not written for this site')) {
+  fail('Playbooks index still uses the old disclaimer');
+}
+if (!playbooksIndex.includes('Inspired by')) {
+  fail('Playbooks index cards are missing Inspired by');
 }
 
 for (const playbook of playbookPages) {
@@ -441,19 +454,30 @@ for (const playbook of playbookPages) {
   }
   if (!page.includes(playbook.sourceUrl)) fail(`${playbook.slug} page is missing the original X post`);
   if (!page.includes(playbook.excerpt)) fail(`${playbook.slug} page is missing the original playbook copy`);
-  if (!page.includes('not playbooks from past Marketers in the Arena rooms')) {
-    fail(`${playbook.slug} page is missing the curated-tactics note`);
+  if (!page.includes('Inspired by')) fail(`${playbook.slug} page is missing Inspired by`);
+  if (page.includes('Credit:')) fail(`${playbook.slug} page still uses Credit:`);
+  if (!page.includes('of a tactic this marketer shared publicly, with credit and a link to the original post.')) {
+    fail(`${playbook.slug} page is missing the short write-up note`);
+  }
+  if (page.includes('not playbooks from past Marketers in the Arena rooms') || page.includes('They were not written for this site')) {
+    fail(`${playbook.slug} page still uses the old disclaimer`);
   }
   if (page.includes('Markdown version')) fail(`${playbook.slug} still shows a Markdown version link`);
   if (!page.includes('rel="alternate"') || !page.includes(`href="/playbooks/${playbook.slug}.md"`)) {
     fail(`${playbook.slug} page is missing the markdown alternate link`);
   }
-  if (!playbooksIndex.includes(playbook.author) || !playbooksIndex.includes(playbook.handle)) {
+  if (!playbooksIndex.includes(playbook.author) || !playbooksIndex.includes(playbook.handle) || !playbooksIndex.includes(`Inspired by ${playbook.author}`)) {
     fail(`Playbooks index card is missing credit for ${playbook.slug}`);
   }
   if (!home.includes(playbook.title)) fail(`homepage preview is missing ${playbook.slug}`);
   if (!markdown.includes(playbook.title) || !markdown.includes(playbook.sourceUrl) || !markdown.includes(playbook.excerpt)) {
     fail(`${playbook.slug} markdown is missing title, source, or original copy`);
+  }
+  if (!markdown.includes('Inspired by') || !markdown.includes('Our write-ups of tactics these marketers shared publicly, with credit and a link to each original post.')) {
+    fail(`${playbook.slug} markdown is missing Inspired by or the write-up note`);
+  }
+  if (markdown.includes('not playbooks from past Marketers in the Arena rooms') || markdown.includes('They were not written for this site')) {
+    fail(`${playbook.slug} markdown still uses the old disclaimer`);
   }
   if (!llms.includes(`/playbooks/${playbook.slug}`)) fail(`llms.txt is missing ${playbook.slug}`);
   if (!llms.includes(`/playbooks/${playbook.slug}.md`)) fail(`llms.txt is missing markdown for ${playbook.slug}`);

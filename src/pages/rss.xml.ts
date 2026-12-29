@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss';
 import type { APIRoute } from 'astro';
-import { creditLine, getPlaybooks, playbookPath } from '../content/playbooks';
+import { getPlaybooks, inspiredByLine, playbookPath } from '../content/playbooks';
 import { rooms, site } from '../content/site';
 
 export const GET: APIRoute = async (context) => {
@@ -12,7 +12,7 @@ export const GET: APIRoute = async (context) => {
     items: [
       ...playbooks.map((playbook) => ({
         title: playbook.data.title,
-        description: `${playbook.data.summary} Credit: ${creditLine(playbook)}. Original post: ${playbook.data.sourceUrl}`,
+        description: `${playbook.data.summary} ${inspiredByLine(playbook)}. Original post: ${playbook.data.sourceUrl}`,
         link: playbookPath(playbook),
         pubDate: new Date(`${playbook.data.date}T00:00:00Z`),
         categories: ['Playbooks', playbook.data.author],

@@ -7,7 +7,8 @@ import {
   formatPlaybookDate,
   getPlaybooks,
   playbookPath,
-  playbooksNote,
+  playbooksNoteShort,
+  keepHyphenatedWords,
   profileUrl,
 } from '../../content/playbooks';
 
@@ -32,12 +33,12 @@ const path = playbookPath(playbook);
     <h1>{playbook.data.title}</h1>
     <div class="playbook-credit">
       <p>
-        Credit: <a href={profileUrl(playbook.data.handle)}>{playbook.data.author}</a> ({formatHandle(playbook.data.handle)}){playbook.data.affiliation ? `, ${playbook.data.affiliation}` : ''}
+        Inspired by <a href={profileUrl(playbook.data.handle)}>{playbook.data.author}</a> ({formatHandle(playbook.data.handle)}){playbook.data.affiliation ? `, ${playbook.data.affiliation}` : ''}
       </p>
       <p><a href={playbook.data.sourceUrl}>Original post on X</a></p>
       <p class="quiet">{formatPlaybookDate(playbook.data.date)}</p>
+      <p class="quiet">{keepHyphenatedWords(playbooksNoteShort)}</p>
     </div>
-    <p class="quiet">{playbooksNote}</p>
     <div class="playbook-body">
       <Content />
     </div>

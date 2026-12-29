@@ -2,24 +2,23 @@
 import Base from '../../layouts/Base.astro';
 import { organizationNode } from '../../content/schema';
 import {
-  creditLine,
   formatPlaybookDate,
   getPlaybooks,
+  inspiredByLine,
   playbookPath,
   playbooksEmpty,
-  playbooksIntro,
-  playbooksNote,
+  playbooksIndexLede,
+  keepHyphenatedWords,
 } from '../../content/playbooks';
 
 const playbooks = await getPlaybooks();
 ---
 
-<Base title="Playbooks" description={playbooksIntro} jsonLd={organizationNode()}>
+<Base title="Playbooks" description={playbooksIndexLede} jsonLd={organizationNode()}>
   <div class="shell">
     <p class="eyebrow">Library</p>
     <h1>Playbooks</h1>
-    <p class="lede">{playbooksIntro}</p>
-    <p class="quiet">{playbooksNote}</p>
+    <p class="lede">{keepHyphenatedWords(playbooksIndexLede)}</p>
     {playbooks.length === 0 ? (
       <p>{playbooksEmpty}</p>
     ) : (
@@ -32,7 +31,7 @@ const playbooks = await getPlaybooks();
                 <span class="kicker">{formatPlaybookDate(playbook.data.date)}</span>
               </div>
               <p>{playbook.data.summary}</p>
-              <p class="credit">{creditLine(playbook)}</p>
+              <p class="credit">{inspiredByLine(playbook)}</p>
             </a>
           </li>
         ))}

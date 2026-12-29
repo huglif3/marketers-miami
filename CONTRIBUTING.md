@@ -21,6 +21,6 @@ sourceUrl: https://x.com/thinking_slow/status/2133154934237360369
 - `date` is `YYYY-MM-DD`. Newest dates sort first.
 - `handle` is the original marketer’s X handle, with or without `@`.
 - `sourceUrl` is the original X post. The build fails if two playbooks share the same source URL.
-- Keep the credit and the original post visible. These pages are curated tactics, not pieces the marketer wrote for this site, and not playbooks from past rooms.
+- Keep the Inspired by credit and the original post visible. These pages are our write-ups of tactics the marketers shared publicly.
 
 After adding a file, run `npm run build` and `npm run check`.

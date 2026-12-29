@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro';
 import { organizationNode } from '../content/schema';
 import {
-  creditLine,
   formatPlaybookDate,
   getPlaybooks,
+  inspiredByLine,
   playbookPath,
   playbooksEmpty,
   playbooksIntro,
@@ -55,7 +55,7 @@ const playbooks = (await getPlaybooks()).slice(0, 3);
                   <span class="kicker">{formatPlaybookDate(playbook.data.date)}</span>
                 </div>
                 <p>{playbook.data.summary}</p>
-                <p class="credit">{creditLine(playbook)}</p>
+                <p class="credit">{inspiredByLine(playbook)}</p>
               </a>
             </li>
           ))}

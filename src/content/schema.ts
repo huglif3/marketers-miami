@@ -1,4 +1,4 @@
-import { creditLine, type Playbook } from './playbooks';
+import { inspiredByLine, type Playbook } from './playbooks';
 import { site, type Entry, type Room } from './site';
 
 export function organizationNode() {
@@ -63,7 +63,7 @@ export function playbookNode(playbook: Playbook, path: string) {
     },
     publisher: { '@id': `${site.url}/#organization` },
     isBasedOn: playbook.data.sourceUrl,
-    creditText: creditLine(playbook),
+    creditText: inspiredByLine(playbook),
     articleSection: 'Playbooks',
   };
 }

@@ -187,6 +187,7 @@ p {
   font-size: 1.15rem;
   color: var(--muted);
   max-width: 38rem;
+  hyphens: manual;
 }
 
 .eyebrow {

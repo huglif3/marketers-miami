@@ -1,4 +1,4 @@
-import { creditLine, playbookPath, playbooksIntro, playbooksNote, type Playbook } from './playbooks';
+import { inspiredByLine, playbookPath, playbooksIndexLede, playbooksNote, type Playbook } from './playbooks';
 import { rooms, site, type Entry, type Room } from './site';
 
 export function roomMarkdown(room: Room) {
@@ -85,7 +85,7 @@ export function playbookMarkdown(playbook: Playbook) {
   return [
     `# ${playbook.data.title}`,
     '',
-    `Credit: ${creditLine(playbook)}`,
+    inspiredByLine(playbook),
     `Original post: ${playbook.data.sourceUrl}`,
     `Date: ${playbook.data.date}`,
     '',
@@ -118,10 +118,10 @@ export function llmsText(playbooks: Playbook[] = []) {
     `- ${site.url}/about — About. Markdown: ${site.url}/about.md`,
     `- ${site.url}/rooms`,
     ...rooms.map((room) => `- ${site.url}/rooms/${room.slug} — ${room.city}${room.dateLabel ? `, ${room.dateLabel}` : ''}, ${room.status}. Markdown: ${site.url}/rooms/${room.slug}.md`),
-    `- ${site.url}/playbooks — ${playbooksIntro}`,
+    `- ${site.url}/playbooks — ${playbooksIndexLede}`,
     ...playbooks.map(
       (playbook) =>
-        `- ${site.url}${playbookPath(playbook)} — ${playbook.data.title}. Credit: ${creditLine(playbook)}. Original post: ${playbook.data.sourceUrl}. Markdown: ${site.url}${playbookPath(playbook)}.md`,
+        `- ${site.url}${playbookPath(playbook)} — ${playbook.data.title}. ${inspiredByLine(playbook)}. Original post: ${playbook.data.sourceUrl}. Markdown: ${site.url}${playbookPath(playbook)}.md`,
     ),
     `- ${site.url}/blog — Notes from past rooms are on the way.`,
     `- ${site.url}/podcast — Podcast series: AI Enabled Marketers. Episodes are on the way.`,
