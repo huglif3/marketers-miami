@@ -6,16 +6,13 @@ import { rooms, site } from '../content/site';
 
 <Base title="About" description={site.about} jsonLd={organizationNode()}>
   <article class="shell prose">
-    <p class="eyebrow">About</p>
     <h1>About</h1>
     <p class="lede">{site.about}</p>
-    <p>{site.seriesLine}</p>
     <p><a href="/about.md">Markdown version</a></p>
 
     <h2>The rooms</h2>
     <p>
       The series has gathered marketers and operators in Buenos Aires, New York, Seoul, Miami, and Mexico City.
-      Each room page keeps the facts already published for that edition.
     </p>
     <ul class="card-list">
       {rooms.map((room) => (
@@ -23,7 +20,7 @@ import { rooms, site } from '../content/site';
           <a class="card" href={`/rooms/${room.slug}`}>
             <div class="card-top">
               <h3>{room.city}</h3>
-              <span class="kicker">{room.dateLabel}</span>
+              {room.dateLabel && <span class="kicker">{room.dateLabel}</span>}
             </div>
             <p>{room.summary}</p>
           </a>

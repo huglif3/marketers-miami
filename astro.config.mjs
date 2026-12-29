@@ -6,7 +6,7 @@ export default defineConfig({
   trailingSlash: 'never',
   integrations: [
     sitemap({
-      filter: (page) => !page.endsWith('.md'),
+      filter: (page) => !page.endsWith('.md') && !page.includes('/draft-'),
     }),
   ],
   redirects: {
@@ -20,5 +20,11 @@ export default defineConfig({
     '/recap/miami': '/rooms/miami-2026',
     '/rooms/lisbon-2026': '/rooms',
     '/rooms/lisbon-2026.md': '/rooms',
+    '/playbooks/draft-playbook': '/playbooks',
+    '/blog/draft-room-note': '/blog',
+    '/blog/draft-roast-breakdown': '/blog',
+    '/blog/draft-episode-playbook': '/blog',
+    '/blog/draft-local-market-guide': '/blog',
+    '/podcast/draft-episode': '/podcast',
   },
 });

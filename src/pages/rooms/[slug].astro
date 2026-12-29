@@ -27,7 +27,7 @@ function initials(name: string) {
     <h1>{room.city}</h1>
     <div class="chip-row">
       <span class="status">{room.status}</span>
-      <span class="chip">{room.dateLabel}</span>
+      {room.dateLabel && <span class="chip">{room.dateLabel}</span>}
     </div>
     <p class="lede">{room.summary}</p>
     <p><a href={`/rooms/${room.slug}.md`}>Markdown version</a></p>

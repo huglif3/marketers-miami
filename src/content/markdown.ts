@@ -1,11 +1,11 @@
-import { episodes, playbooks, posts, rooms, site, type Entry, type Room } from './site';
+import { rooms, site, type Entry, type Room } from './site';
 
 export function roomMarkdown(room: Room) {
   const lines = [
     `# ${room.city}`,
     '',
     `Status: ${room.status}`,
-    `Date: ${room.dateLabel}`,
+    ...(room.dateLabel ? [`Date: ${room.dateLabel}`] : []),
     '',
     room.summary,
     '',
@@ -49,11 +49,9 @@ export function aboutMarkdown() {
     '',
     site.about,
     '',
-    site.seriesLine,
-    '',
     '## Rooms',
     '',
-    ...rooms.map((room) => `- ${room.city}, ${room.dateLabel}. ${room.summary}`),
+    ...rooms.map((room) => `- ${room.city}${room.dateLabel ? `, ${room.dateLabel}` : ''}. ${room.summary}`),
     '',
     '## Partner credits',
     '',
@@ -99,13 +97,10 @@ export function llmsText() {
     `- ${site.url}/`,
     `- ${site.url}/about — About. Markdown: ${site.url}/about.md`,
     `- ${site.url}/rooms`,
-    ...rooms.map((room) => `- ${site.url}/rooms/${room.slug} — ${room.city}, ${room.dateLabel}, ${room.status}. Markdown: ${site.url}/rooms/${room.slug}.md`),
+    ...rooms.map((room) => `- ${site.url}/rooms/${room.slug} — ${room.city}${room.dateLabel ? `, ${room.dateLabel}` : ''}, ${room.status}. Markdown: ${site.url}/rooms/${room.slug}.md`),
     `- ${site.url}/playbooks — Playbooks from past rooms are on the way.`,
-    ...playbooks.map((entry) => `- ${site.url}/playbooks/${entry.slug} — ${entry.summary}`),
     `- ${site.url}/blog — Notes from past rooms are on the way.`,
-    ...posts.map((entry) => `- ${site.url}/blog/${entry.slug} — ${entry.summary}`),
-    `- ${site.url}/podcast — Podcast series: AI Enabled Marketers`,
-    ...episodes.map((entry) => `- ${site.url}/podcast/${entry.slug} — ${entry.summary}`),
+    `- ${site.url}/podcast — Podcast series: AI Enabled Marketers. Episodes are on the way.`,
     `- ${site.url}/stellar-house — Stellar House Mexico retrospective, a related event, not a room`,
     `- ${site.url}/rss.xml`,
     `- ${site.url}/sitemap-index.xml`,

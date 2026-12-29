@@ -25,7 +25,7 @@ const description = site.description;
               <h3>{room.city}</h3>
               <span class="kicker">{room.status}</span>
             </div>
-            <p>{room.dateLabel}</p>
+            {room.dateLabel && <p>{room.dateLabel}</p>}
           </a>
         </li>
       ))}

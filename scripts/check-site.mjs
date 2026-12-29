@@ -99,8 +99,15 @@ for (const rel of lisbonRedirects) {
 
 const home = read(join(dist, 'index.html'));
 if (!home.includes('Where builders meet growth.')) fail('homepage headline missing');
-if (!home.includes('A curated room where CMOs and operators give real feedback, and the work actually gets done. A Grow With Guava series.')) {
+if (!home.includes('A curated room where CMOs and operators give real feedback, and the work actually gets done.')) {
   fail('homepage subhead missing');
+}
+if (!home.includes('A Grow With Guava series')) fail('homepage series eyebrow missing');
+if ((home.match(/A Grow With Guava series/g) || []).length !== 2) {
+  fail('homepage should mention the series in the eyebrow and footer only');
+}
+if (home.includes('Date TBA') || home.includes('draft-playbook') || home.includes('draft-episode')) {
+  fail('homepage still shows TBA dates or draft URLs');
 }
 if (!home.includes('Partner with us')) fail('Partner with us missing');
 if (!home.includes('guava-wordmark-tone-white.svg')) fail('homepage is missing the Guava wordmark SVG');
@@ -115,6 +122,13 @@ const about = read(join(dist, 'about/index.html'));
 if (!about.includes('Marketers in the Arena is a Grow With Guava series: curated rooms where CMOs and operators give real feedback, and the work actually gets done. Every leap is sweeter with the right people in the room.')) {
   fail('about page is missing the approved positioning line');
 }
+if (about.includes('Each room page keeps the facts already published')) {
+  fail('about page still has internal room-page copy');
+}
+if (about.includes('class="eyebrow">About') || about.includes('>ABOUT<')) {
+  fail('about page still has the ABOUT eyebrow');
+}
+if (about.includes('Date TBA')) fail('about page still shows Date TBA');
 
 const miami = read(join(dist, 'rooms/miami-2026/index.html'));
 if (!miami.includes('Presented by Myosin × Stellar') && !miami.includes('Presented by')) {
@@ -128,13 +142,20 @@ if (!cdmx.includes('Stellar × Myosin')) fail('Mexico City page is missing the S
 const llms = read(join(dist, 'llms.txt'));
 if (!llms.includes('/about')) fail('llms.txt is missing /about');
 if (llms.includes('lisbon')) fail('llms.txt still mentions Lisbon');
+if (/draft-/.test(llms)) fail('llms.txt still lists draft URLs');
+if (llms.includes('Date TBA')) fail('llms.txt still shows Date TBA');
 
 const rss = read(join(dist, 'rss.xml'));
 if (rss.toLowerCase().includes('lisbon')) fail('RSS still mentions Lisbon');
+if (/draft-/.test(rss)) fail('RSS still lists draft URLs');
 
 const sitemap = files.filter((file) => file.includes('sitemap')).map(read).join('\n');
 if (sitemap.toLowerCase().includes('lisbon')) fail('sitemap still mentions Lisbon');
 if (!sitemap.includes('/about')) fail('sitemap is missing /about');
+if (/draft-/.test(sitemap)) fail('sitemap still lists draft URLs');
+
+const newYork = read(join(dist, 'rooms/new-york/index.html'));
+if (newYork.includes('Date TBA') || newYork.includes('>TBA<')) fail('New York page still shows a TBA date');
 
 const schemaLogo = home.match(/"logo":"([^"]+)"/);
 if (!schemaLogo) fail('homepage structured data is missing a logo');
@@ -164,8 +185,25 @@ for (const source of ['/rooms/lisbon-2026', '/rooms/lisbon-2026.md']) {
   }
 }
 
+const draftRedirects = {
+  '/playbooks/draft-playbook': '/playbooks',
+  '/blog/draft-room-note': '/blog',
+  '/blog/draft-roast-breakdown': '/blog',
+  '/blog/draft-episode-playbook': '/blog',
+  '/blog/draft-local-market-guide': '/blog',
+  '/podcast/draft-episode': '/podcast',
+};
+for (const [source, destination] of Object.entries(draftRedirects)) {
+  const match = redirects.find((item) => item.source === source);
+  if (!match) fail(`vercel.json is missing a redirect for ${source}`);
+  else {
+    if (match.destination !== destination) fail(`${source} does not redirect to ${destination}`);
+    if (match.permanent !== true) fail(`${source} redirect is not permanent`);
+  }
+}
+
 const astro = read(join(root, 'astro.config.mjs'));
-for (const path of ['/miami', '/cdmx', '/recap', '/rooms/lisbon-2026', '/rooms/lisbon-2026.md']) {
+for (const path of ['/miami', '/cdmx', '/recap', '/rooms/lisbon-2026', '/rooms/lisbon-2026.md', ...Object.keys(draftRedirects)]) {
   if (!astro.includes(`'${path}'`)) fail(`astro.config.mjs is missing redirect ${path}`);
 }
 

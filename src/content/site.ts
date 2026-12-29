@@ -2,7 +2,7 @@ export const site = {
   name: 'Marketers in the Arena',
   url: 'https://marketersarena.com',
   description:
-    'A curated room where CMOs and operators give real feedback, and the work actually gets done. A Grow With Guava series.',
+    'A curated room where CMOs and operators give real feedback, and the work actually gets done.',
   email: 'stef@growwithguava.com',
   producer: 'Grow With Guava',
   seriesLine: 'A Grow With Guava series.',
@@ -46,7 +46,7 @@ export type Room = {
   slug: string;
   city: string;
   yearLabel: string;
-  dateLabel: string;
+  dateLabel?: string;
   status: string;
   summary: string;
   startDate?: string;
@@ -83,14 +83,12 @@ export const rooms: Room[] = [
     slug: 'new-york',
     city: 'New York',
     yearLabel: 'Second edition',
-    dateLabel: 'Date TBA',
     status: 'Report coming',
     summary:
       'The second edition brought together 250+ attendees in New York for GTM sessions and ecosystem networking.',
     locationName: 'New York',
     facts: [
       { label: 'Edition', value: 'Second edition' },
-      { label: 'Date', value: 'TBA' },
       { label: 'Attendance', value: '250+ attendees' },
       { label: 'Report', value: 'Coming soon' },
     ],
@@ -334,56 +332,11 @@ export type Entry = {
   summary: string;
 };
 
-export const playbooks: Entry[] = [
-  {
-    slug: 'draft-playbook',
-    title: 'Playbook',
-    section: 'playbook',
-    type: 'Playbook',
-    summary: 'Playbooks from past rooms are on the way.',
-  },
-];
+export const playbooks: Entry[] = [];
 
-export const posts: Entry[] = [
-  {
-    slug: 'draft-room-note',
-    title: 'Room note',
-    section: 'blog',
-    type: 'Room Notes',
-    summary: 'Room notes from past editions are on the way.',
-  },
-  {
-    slug: 'draft-roast-breakdown',
-    title: 'Roast breakdown',
-    section: 'blog',
-    type: 'Roast Breakdowns',
-    summary: 'Roast breakdowns from past rooms are on the way.',
-  },
-  {
-    slug: 'draft-episode-playbook',
-    title: 'Episode playbook',
-    section: 'blog',
-    type: 'Episode Playbooks',
-    summary: 'Episode playbooks are on the way.',
-  },
-  {
-    slug: 'draft-local-market-guide',
-    title: 'Local market guide',
-    section: 'blog',
-    type: 'Local Market Guides',
-    summary: 'Local market guides are on the way.',
-  },
-];
+export const posts: Entry[] = [];
 
-export const episodes: Entry[] = [
-  {
-    slug: 'draft-episode',
-    title: 'AI Enabled Marketers',
-    section: 'podcast',
-    type: 'AI Enabled Marketers',
-    summary: 'Episodes of AI Enabled Marketers are on the way.',
-  },
-];
+export const episodes: Entry[] = [];
 
 export function roomBySlug(slug: string) {
   return rooms.find((room) => room.slug === slug);
