@@ -69,7 +69,7 @@ export const rooms: Room[] = [
     city: 'Buenos Aires',
     yearLabel: '2024',
     dateLabel: '2024',
-    status: 'Report coming',
+    status: 'Completed',
     startDate: '2024',
     summary:
       'The inaugural edition launched in Buenos Aires and brought together LATAM crypto and fintech marketers.',
@@ -83,7 +83,10 @@ export const rooms: Room[] = [
     slug: 'new-york',
     city: 'New York',
     yearLabel: 'Second edition',
-    status: 'Report coming',
+    dateLabel: 'June 26, 2025',
+    status: 'Completed',
+    startDate: '2025-06-26',
+    endDate: '2025-06-26',
     summary:
       'The second edition brought together 250+ attendees in New York for GTM sessions and ecosystem networking.',
     locationName: 'New York',
@@ -98,7 +101,7 @@ export const rooms: Room[] = [
     city: 'Seoul',
     yearLabel: '2026',
     dateLabel: '2026',
-    status: 'Report coming',
+    status: 'Completed',
     startDate: '2026',
     summary:
       'The Seoul edition brought Asian crypto operators and founders together for marketing talks and live roasts, a showcase of the region’s strongest builders in fintech.',

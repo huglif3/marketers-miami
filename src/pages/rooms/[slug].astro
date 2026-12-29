@@ -21,7 +21,7 @@ function initials(name: string) {
 }
 ---
 
-<Base title={room.city} description={room.summary} jsonLd={jsonLd}>
+<Base title={room.city} description={room.summary} jsonLd={jsonLd} markdownHref={`/rooms/${room.slug}.md`}>
   <article class="shell prose">
     <p class="eyebrow"><a href="/rooms">Rooms</a></p>
     <h1>{room.city}</h1>
@@ -30,7 +30,6 @@ function initials(name: string) {
       {room.dateLabel && <span class="chip">{room.dateLabel}</span>}
     </div>
     <p class="lede">{room.summary}</p>
-    <p><a href={`/rooms/${room.slug}.md`}>Markdown version</a></p>
 
     <dl class="facts">
       {room.facts.map((fact) => (

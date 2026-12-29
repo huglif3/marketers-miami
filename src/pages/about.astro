@@ -4,11 +4,10 @@ import { organizationNode } from '../content/schema';
 import { rooms, site } from '../content/site';
 ---
 
-<Base title="About" description={site.about} jsonLd={organizationNode()}>
+<Base title="About" description={site.about} jsonLd={organizationNode()} markdownHref="/about.md">
   <article class="shell prose">
     <h1>About</h1>
     <p class="lede">{site.about}</p>
-    <p><a href="/about.md">Markdown version</a></p>
 
     <h2>The rooms</h2>
     <p>

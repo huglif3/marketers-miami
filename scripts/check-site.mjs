@@ -109,6 +109,9 @@ if ((home.match(/A Grow With Guava series/g) || []).length !== 2) {
 if (home.includes('Date TBA') || home.includes('draft-playbook') || home.includes('draft-episode')) {
   fail('homepage still shows TBA dates or draft URLs');
 }
+if (home.includes('Report coming')) fail('homepage still shows Report coming');
+if (!home.includes('June 26, 2025')) fail('homepage is missing the New York date');
+if (home.includes('Markdown version')) fail('homepage still shows a Markdown version link');
 if (!home.includes('Partner with us')) fail('Partner with us missing');
 if (!home.includes('guava-wordmark-tone-white.svg')) fail('homepage is missing the Guava wordmark SVG');
 if (!home.includes('Marketers in the Arena')) fail('homepage is missing the sub-brand name');
@@ -129,6 +132,12 @@ if (about.includes('class="eyebrow">About') || about.includes('>ABOUT<')) {
   fail('about page still has the ABOUT eyebrow');
 }
 if (about.includes('Date TBA')) fail('about page still shows Date TBA');
+if (about.includes('Report coming')) fail('about page still shows Report coming');
+if (!about.includes('June 26, 2025')) fail('about page is missing the New York date');
+if (about.includes('Markdown version')) fail('about page still shows a Markdown version link');
+if (!about.includes('rel="alternate"') || !about.includes('type="text/markdown"') || !about.includes('href="/about.md"')) {
+  fail('about page is missing the markdown alternate link');
+}
 
 const miami = read(join(dist, 'rooms/miami-2026/index.html'));
 if (!miami.includes('Presented by Myosin × Stellar') && !miami.includes('Presented by')) {
@@ -156,6 +165,30 @@ if (/draft-/.test(sitemap)) fail('sitemap still lists draft URLs');
 
 const newYork = read(join(dist, 'rooms/new-york/index.html'));
 if (newYork.includes('Date TBA') || newYork.includes('>TBA<')) fail('New York page still shows a TBA date');
+if (!newYork.includes('June 26, 2025')) fail('New York page is missing June 26, 2025');
+if (!newYork.includes('Completed')) fail('New York page is missing Completed status');
+if (newYork.includes('Report coming')) fail('New York page still shows Report coming');
+if (newYork.includes('Markdown version')) fail('New York page still shows a Markdown version link');
+if (!newYork.includes('rel="alternate"') || !newYork.includes('href="/rooms/new-york.md"')) {
+  fail('New York page is missing the markdown alternate link');
+}
+if (!newYork.includes('2025-06-26')) fail('New York structured data is missing 2025-06-26');
+if (!newYork.includes('/rooms/new-york')) fail('New York URL changed');
+
+const newYorkMd = read(join(dist, 'rooms/new-york.md'));
+if (!newYorkMd.includes('June 26, 2025')) fail('New York markdown is missing June 26, 2025');
+if (!newYorkMd.includes('Status: Completed')) fail('New York markdown is missing Completed status');
+
+for (const slug of ['buenos-aires-2024', 'seoul-2026']) {
+  const page = read(join(dist, `rooms/${slug}/index.html`));
+  if (page.includes('Report coming')) fail(`${slug} still shows Report coming`);
+  if (!page.includes('Completed')) fail(`${slug} is missing Completed status`);
+  if (page.includes('Markdown version')) fail(`${slug} still shows a Markdown version link`);
+}
+
+if (llms.includes('Report coming')) fail('llms.txt still shows Report coming');
+if (!llms.includes('June 26, 2025')) fail('llms.txt is missing the New York date');
+if (rss.includes('Report coming')) fail('RSS still shows Report coming');
 
 const schemaLogo = home.match(/"logo":"([^"]+)"/);
 if (!schemaLogo) fail('homepage structured data is missing a logo');
