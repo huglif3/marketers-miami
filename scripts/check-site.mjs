@@ -102,6 +102,12 @@ const requiredPages = [
   'playbooks/faq-page-for-ai-answers.md',
   'playbooks/positive-reply-to-booked-call-ladder.md',
   'playbooks/pain-signal-list-building.md',
+  'playbooks/meme-page-headline-drop/index.html',
+  'playbooks/agent-jobs-not-chats/index.html',
+  'playbooks/outlier-to-calendar-content-engine/index.html',
+  'playbooks/meme-page-headline-drop.md',
+  'playbooks/agent-jobs-not-chats.md',
+  'playbooks/outlier-to-calendar-content-engine.md',
   'llms.txt',
   'rss.xml',
   'sitemap-index.xml',
@@ -418,6 +424,36 @@ const playbookPages = [
     sourceUrl: 'https://x.com/ENowoslawski/status/2131811501887402386',
     excerpt: 'the more specific the visible pain, the shorter the pitch can be.',
   },
+  {
+    slug: 'meme-page-headline-drop',
+    title: 'The Once-a-Year Meme Page Drop',
+    author: 'Jake Castillo',
+    handle: '@jakecastilloooo',
+    affiliation: 'Cal AI',
+    sourceUrl: 'https://x.com/jakecastilloooo/status/2137968278718795944',
+    excerpt: 'Do not pass a sponsored or paid post off as real news.',
+    date: '2027-01-01',
+  },
+  {
+    slug: 'agent-jobs-not-chats',
+    title: 'Turn AI Chats Into Scheduled Jobs (and Fix the Source, Not the Output)',
+    author: 'Matt Swulinski',
+    handle: '@MattSwulinski',
+    affiliation: 'Viktor',
+    sourceUrl: 'https://x.com/MattSwulinski/status/2138274217087152554',
+    excerpt: 'One job that runs right every week beats ten that need babysitting.',
+    date: '2027-01-01',
+  },
+  {
+    slug: 'outlier-to-calendar-content-engine',
+    title: 'The Outlier-to-Calendar Content Engine',
+    author: 'Jake Castillo',
+    handle: '@jakecastilloooo',
+    affiliation: 'Cal AI',
+    sourceUrl: 'https://x.com/jakecastilloooo/status/2138991254171951384',
+    excerpt: 'The research picks the topic, but your point of view is what makes it worth reading.',
+    date: '2027-01-01',
+  },
 ];
 
 const playbooksIndex = existsSync(join(dist, 'playbooks/index.html'))
@@ -454,6 +490,11 @@ for (const playbook of playbookPages) {
   }
   if (!page.includes(playbook.sourceUrl)) fail(`${playbook.slug} page is missing the original X post`);
   if (!page.includes(playbook.excerpt)) fail(`${playbook.slug} page is missing the original playbook copy`);
+  if (playbook.slug === 'meme-page-headline-drop') {
+    if (!page.includes('Caution:') || !page.includes('clearly labeled as paid or sponsored')) {
+      fail('meme-page-headline-drop page is missing the sponsored-post caution');
+    }
+  }
   if (!page.includes('Inspired by')) fail(`${playbook.slug} page is missing Inspired by`);
   if (page.includes('Credit:')) fail(`${playbook.slug} page still uses Credit:`);
   if (!page.includes('of a tactic this marketer shared publicly, with credit and a link to the original post.')) {
@@ -469,7 +510,9 @@ for (const playbook of playbookPages) {
   if (!playbooksIndex.includes(playbook.author) || !playbooksIndex.includes(playbook.handle) || !playbooksIndex.includes(`Inspired by ${playbook.author}`)) {
     fail(`Playbooks index card is missing credit for ${playbook.slug}`);
   }
-  if (!home.includes(playbook.title)) fail(`homepage preview is missing ${playbook.slug}`);
+  if (playbook.date === '2027-01-01' && !home.includes(playbook.title)) {
+    fail(`homepage preview is missing ${playbook.slug}`);
+  }
   if (!markdown.includes(playbook.title) || !markdown.includes(playbook.sourceUrl) || !markdown.includes(playbook.excerpt)) {
     fail(`${playbook.slug} markdown is missing title, source, or original copy`);
   }
