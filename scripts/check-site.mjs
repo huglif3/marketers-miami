@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { validatePlaybooks } from './validate-playbooks.mjs';
+import { validateBlog } from './validate-blog.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const dist = join(root, 'dist');
@@ -108,6 +109,9 @@ const requiredPages = [
   'playbooks/meme-page-headline-drop.md',
   'playbooks/agent-jobs-not-chats.md',
   'playbooks/outlier-to-calendar-content-engine.md',
+  'blog/index.html',
+  'blog/how-the-x-algorithm-works-2027/index.html',
+  'blog/how-the-x-algorithm-works-2027.md',
   'llms.txt',
   'rss.xml',
   'sitemap-index.xml',
@@ -246,6 +250,7 @@ const sitemap = files.filter((file) => file.includes('sitemap')).map(read).join(
 if (sitemap.toLowerCase().includes('lisbon')) fail('sitemap still mentions Lisbon');
 if (!sitemap.includes('/about')) fail('sitemap is missing /about');
 if (!sitemap.includes('/playbooks')) fail('sitemap is missing /playbooks');
+if (!sitemap.includes('/blog')) fail('sitemap is missing /blog');
 if (/draft-/.test(sitemap)) fail('sitemap still lists draft URLs');
 if (sitemap.includes('buenos-aires-2024') || sitemap.includes('seoul-2026')) {
   fail('sitemap still lists outdated room URLs');
@@ -398,6 +403,12 @@ try {
   fail(error instanceof Error ? error.message : String(error));
 }
 
+try {
+  validateBlog();
+} catch (error) {
+  fail(error instanceof Error ? error.message : String(error));
+}
+
 const playbookPages = [
   {
     slug: 'faq-page-for-ai-answers',
@@ -526,6 +537,48 @@ for (const playbook of playbookPages) {
   if (!llms.includes(`/playbooks/${playbook.slug}.md`)) fail(`llms.txt is missing markdown for ${playbook.slug}`);
   if (!rss.includes(`/playbooks/${playbook.slug}`)) fail(`RSS is missing ${playbook.slug}`);
   if (!sitemap.includes(`/playbooks/${playbook.slug}`)) fail(`sitemap is missing ${playbook.slug}`);
+}
+
+const blogIndex = existsSync(join(dist, 'blog/index.html')) ? read(join(dist, 'blog/index.html')) : '';
+if (blogIndex.includes('Notes from past rooms are on the way.')) {
+  fail('Blog index still shows the empty placeholder');
+}
+if (!blogIndex.includes('How the X Algorithm Actually Works in 2027')) {
+  fail('Blog index is missing the first post');
+}
+if (!blogIndex.includes('Grow With Guava')) fail('Blog index is missing the post author');
+
+const blogPostPath = join(dist, 'blog/how-the-x-algorithm-works-2027/index.html');
+const blogPostMdPath = join(dist, 'blog/how-the-x-algorithm-works-2027.md');
+if (existsSync(blogPostPath) && existsSync(blogPostMdPath)) {
+  const blogPost = read(blogPostPath);
+  const blogPostMd = read(blogPostMdPath);
+  if (!blogPost.includes('How the X Algorithm Actually Works in 2027 (and What to Do About It)')) {
+    fail('blog post page is missing the title');
+  }
+  if (!blogPost.includes('Grow With Guava')) fail('blog post page is missing the author');
+  if (!blogPost.includes('January 1, 2027')) fail('blog post page is missing the date');
+  if (!blogPost.includes('Share the post by copying its link') || !blogPost.includes('20')) {
+    fail('blog post page is missing the weights table');
+  }
+  if (!blogPost.includes('table-scroll')) fail('blog post page is missing the table scroll wrapper');
+  if (!blogPost.includes('https://github.com/xai-org/x-algorithm')) {
+    fail('blog post page is missing source links');
+  }
+  if (blogPost.includes('Markdown version')) fail('blog post still shows a Markdown version link');
+  if (!blogPost.includes('rel="alternate"') || !blogPost.includes('href="/blog/how-the-x-algorithm-works-2027.md"')) {
+    fail('blog post page is missing the markdown alternate link');
+  }
+  if (!blogPostMd.includes('How the X Algorithm Actually Works in 2027 (and What to Do About It)')) {
+    fail('blog post markdown is missing the title');
+  }
+  if (!blogPostMd.includes('Grow With Guava') || !blogPostMd.includes('Share the post by copying its link')) {
+    fail('blog post markdown is missing the author or weights table');
+  }
+  if (!llms.includes('/blog/how-the-x-algorithm-works-2027')) fail('llms.txt is missing the blog post');
+  if (!llms.includes('/blog/how-the-x-algorithm-works-2027.md')) fail('llms.txt is missing markdown for the blog post');
+  if (!rss.includes('/blog/how-the-x-algorithm-works-2027')) fail('RSS is missing the blog post');
+  if (!sitemap.includes('/blog/how-the-x-algorithm-works-2027')) fail('sitemap is missing the blog post');
 }
 
 const draftPlaybook = join(dist, 'playbooks/draft-playbook/index.html');

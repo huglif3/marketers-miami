@@ -1,3 +1,4 @@
+import { blogPath, type BlogPost } from './blog';
 import { inspiredByLine, playbookPath, playbooksIndexLede, playbooksNote, type Playbook } from './playbooks';
 import { rooms, site, type Entry, type Room } from './site';
 
@@ -97,7 +98,24 @@ export function playbookMarkdown(playbook: Playbook) {
   ].join('\n');
 }
 
-export function llmsText(playbooks: Playbook[] = []) {
+export function blogMarkdown(post: BlogPost) {
+  const path = blogPath(post);
+  const body = (post.body ?? '').trim();
+  return [
+    `# ${post.data.title}`,
+    '',
+    `Author: ${post.data.author}`,
+    `Date: ${post.data.date}`,
+    '',
+    post.data.summary,
+    '',
+    body,
+    '',
+    `Canonical: ${site.url}${path}`,
+  ].join('\n');
+}
+
+export function llmsText(playbooks: Playbook[] = [], posts: BlogPost[] = []) {
   const lines = [
     `# ${site.name}`,
     '',
@@ -123,7 +141,11 @@ export function llmsText(playbooks: Playbook[] = []) {
       (playbook) =>
         `- ${site.url}${playbookPath(playbook)} — ${playbook.data.title}. ${inspiredByLine(playbook)}. Original post: ${playbook.data.sourceUrl}. Markdown: ${site.url}${playbookPath(playbook)}.md`,
     ),
-    `- ${site.url}/blog — Notes from past rooms are on the way.`,
+    `- ${site.url}/blog — Notes and guides from Marketers in the Arena.`,
+    ...posts.map(
+      (post) =>
+        `- ${site.url}${blogPath(post)} — ${post.data.title}. ${post.data.author}. ${post.data.date}. Markdown: ${site.url}${blogPath(post)}.md`,
+    ),
     `- ${site.url}/podcast — Podcast series: AI Enabled Marketers. Episodes are on the way.`,
     `- ${site.url}/stellar-house — Stellar House Mexico retrospective, a related event, not a room`,
     `- ${site.url}/rss.xml`,
@@ -133,7 +155,7 @@ export function llmsText(playbooks: Playbook[] = []) {
     '',
     '- Facts come from the existing Marketers in the Arena pages.',
     `- ${playbooksNote}`,
-    '- Blog posts and podcast episodes from past rooms are on the way.',
+    '- Podcast episodes from past rooms are on the way.',
     '',
   ];
   return lines.join('\n');

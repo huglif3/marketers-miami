@@ -1,3 +1,4 @@
+import type { BlogPost } from './blog';
 import { inspiredByLine, type Playbook } from './playbooks';
 import { site, type Entry, type Room } from './site';
 
@@ -65,6 +66,22 @@ export function playbookNode(playbook: Playbook, path: string) {
     isBasedOn: playbook.data.sourceUrl,
     creditText: inspiredByLine(playbook),
     articleSection: 'Playbooks',
+  };
+}
+
+export function blogNode(post: BlogPost, path: string) {
+  return {
+    '@type': 'Article',
+    headline: post.data.title,
+    description: post.data.summary,
+    url: `${site.url}${path}`,
+    datePublished: post.data.date,
+    author: {
+      '@type': 'Organization',
+      name: post.data.author,
+    },
+    publisher: { '@id': `${site.url}/#organization` },
+    articleSection: 'Blog',
   };
 }
 
