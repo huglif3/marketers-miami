@@ -343,8 +343,6 @@ export type Entry = {
   summary: string;
 };
 
-export const posts: Entry[] = [];
-
 export const episodes: Entry[] = [];
 
 export function roomBySlug(slug: string) {

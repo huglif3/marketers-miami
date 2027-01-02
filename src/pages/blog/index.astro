@@ -1,12 +1,33 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { organizationNode } from '../../content/schema';
+import { blogEmpty, blogIntro, blogPath, formatBlogDate, getBlogPosts } from '../../content/blog';
+
+const posts = await getBlogPosts();
 ---
 
-<Base title="Blog" description="Room notes, roast breakdowns, and market guides are on the way." jsonLd={organizationNode()}>
-  <div class="shell prose">
+<Base title="Blog" description={blogIntro} jsonLd={organizationNode()}>
+  <div class="shell">
     <p class="eyebrow">Writing</p>
     <h1>Blog</h1>
-    <p class="lede">Notes from past rooms are on the way.</p>
+    <p class="lede">{blogIntro}</p>
+    {posts.length === 0 ? (
+      <p>{blogEmpty}</p>
+    ) : (
+      <ul class="card-list">
+        {posts.map((post) => (
+          <li>
+            <a class="card" href={blogPath(post)}>
+              <div class="card-top">
+                <h3>{post.data.title}</h3>
+                <span class="kicker">{formatBlogDate(post.data.date)}</span>
+              </div>
+              <p>{post.data.summary}</p>
+              <p class="credit">{post.data.author}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
   </div>
 </Base>

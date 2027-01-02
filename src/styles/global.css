@@ -285,7 +285,8 @@ p {
   color: var(--green);
 }
 
-.playbook-credit {
+.playbook-credit,
+.blog-credit {
   margin: 1rem 0 1.1rem;
   padding: 0.95rem 1rem;
   background: var(--bg-raise);
@@ -293,34 +294,82 @@ p {
   border-radius: 14px;
 }
 
-.playbook-credit p {
+.playbook-credit p,
+.blog-credit p {
   margin: 0 0 0.45rem;
 }
 
-.playbook-credit p:last-child {
+.playbook-credit p:last-child,
+.blog-credit p:last-child {
   margin-bottom: 0;
 }
 
-.playbook-credit a {
+.playbook-credit a,
+.blog-credit a {
   color: var(--green);
 }
 
-.playbook-body {
+.playbook-body,
+.blog-body {
   margin-top: 1.4rem;
 }
 
 .playbook-body ul,
-.playbook-body ol {
+.playbook-body ol,
+.blog-body ul,
+.blog-body ol {
   margin: 0 0 1rem;
   padding-left: 1.25rem;
 }
 
-.playbook-body li {
+.playbook-body li,
+.blog-body li {
   margin: 0.4rem 0;
 }
 
-.playbook-body li::marker {
+.playbook-body li::marker,
+.blog-body li::marker {
   color: var(--green);
+}
+
+.blog-body h3 {
+  margin-top: 1.6rem;
+}
+
+.blog-body a {
+  color: var(--green);
+}
+
+.blog-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 0 1rem;
+  max-width: 100%;
+}
+
+.table-scroll table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+}
+
+.table-scroll th,
+.table-scroll td {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table-scroll th {
+  color: var(--paper);
+  font-weight: 600;
+  background: var(--bg-raise);
 }
 
 .card-top {

@@ -1,12 +1,18 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { validatePlaybooks } from './scripts/validate-playbooks.mjs';
+import { validateBlog } from './scripts/validate-blog.mjs';
+import { rehypeWrapTables } from './scripts/rehype-wrap-tables.mjs';
 
 validatePlaybooks();
+validateBlog();
 
 export default defineConfig({
   site: 'https://marketersarena.com',
   trailingSlash: 'never',
+  markdown: {
+    rehypePlugins: [rehypeWrapTables],
+  },
   integrations: [
     sitemap({
       filter: (page) => !page.endsWith('.md') && !page.includes('/draft-'),
